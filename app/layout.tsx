@@ -102,17 +102,12 @@ function Header() {
 
         <nav className="nav-links" aria-label="Main navigation">
           <a href="/#curriculum">Curriculum</a>
-          <a href="/mock">Mock Interview</a>
+          <a href="/lesson">Lesson</a>
           <a href="/role-prep">Role Q&amp;A</a>
-          <a href="/interview-questions">Questions</a>
-          <a href="/store">Store</a>
-          <a href="/blog">Blog</a>
-          <a href="/pricing">Pricing</a>
           <a href="https://github.com/Test-Architect/" aria-label="GitHub" target="_blank" rel="noopener noreferrer">[GitHub]</a>
         </nav>
 
         <div className="nav-actions">
-          <a className="btn btn-small btn-ghost" href="/pricing">Plans</a>
           <a className="btn btn-small btn-primary" href="/mock">Start practising free</a>
         </div>
       </div>

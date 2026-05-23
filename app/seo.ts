@@ -6,12 +6,8 @@ export const siteDescription =
   "QA and SDET interview prep with role-based question banks, realistic mock interviews, automation toolkits, and test architecture career resources.";
 
 export const primaryNav = [
-  { name: "QA Mock Interview", path: "/mock" },
+  { name: "Lesson", path: "/lesson" },
   { name: "Role-Based Q&A", path: "/role-prep" },
-  { name: "Interview Questions", path: "/interview-questions" },
-  { name: "Pricing", path: "/pricing" },
-  { name: "Store", path: "/store" },
-  { name: "Blog", path: "/blog" },
 ];
 
 export function absoluteUrl(path = "/") {

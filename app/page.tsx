@@ -19,7 +19,7 @@ const homePageSchema = {
   name: "Software Test Architect QA Interview Prep",
   url: absoluteUrl("/"),
   description:
-    "QA and SDET interview prep with mock interviews, role-based question banks, automation resources, pricing, store, and blog.",
+    "QA and SDET interview prep with role-based question banks, automation lessons, and test architecture career resources.",
   isPartOf: {
     "@type": "WebSite",
     name: siteName,
@@ -35,12 +35,8 @@ const homePageSchema = {
     "@type": "ItemList",
     name: "Software Test Architect sitelinks",
     itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Free QA Mock Interview", url: absoluteUrl("/mock") },
-      { "@type": "ListItem", position: 2, name: "Role-Based Q&A", url: absoluteUrl("/role-prep") },
-      { "@type": "ListItem", position: 3, name: "QA Interview Questions", url: absoluteUrl("/interview-questions") },
-      { "@type": "ListItem", position: 4, name: "Pricing", url: absoluteUrl("/pricing") },
-      { "@type": "ListItem", position: 5, name: "Store", url: absoluteUrl("/store") },
-      { "@type": "ListItem", position: 6, name: "Blog", url: absoluteUrl("/blog") },
+      { "@type": "ListItem", position: 1, name: "Role-Based Q&A", url: absoluteUrl("/role-prep") },
+      { "@type": "ListItem", position: 2, name: "QA Automation Lessons", url: absoluteUrl("/lesson") },
     ],
   },
 };
@@ -463,22 +459,15 @@ function IndexNav() {
     {
       label: "BY.TOPIC",
       items: [
-        { label: "QA Mock Interview", href: "/mock" },
         { label: "SDET Interview Prep", href: "/role-prep" },
-        { label: "Automation Testing", href: "/interview-questions" },
-        { label: "API Testing Interview", href: "/interview-questions" },
-        { label: "Interview Questions", href: "/interview-questions" },
-        { label: "Browse all topics →", href: "/interview-questions" },
+        { label: "QA Automation Lessons", href: "/lesson" },
       ],
     },
     {
       label: "RESOURCES",
       items: [
-        { label: "Blog", href: "/blog" },
-        { label: "Store", href: "/store" },
-        { label: "Interview Questions", href: "/interview-questions" },
-        { label: "Pricing", href: "/pricing" },
         { label: "How it works", href: "/#how" },
+        { label: "Curriculum", href: "/#curriculum" },
       ],
     },
   ];
@@ -591,23 +580,18 @@ function Footer() {
           </div>
           <div>
             <h4>Interview Prep</h4>
-            <a href="/mock">QA Mock Interview</a>
+            <a href="/lesson">Lesson</a>
             <a href="/role-prep">Role Q&amp;A</a>
-            <a href="/interview-questions">Question Bank</a>
-            <a href="/pricing">Pricing</a>
           </div>
           <div>
             <h4>Resources</h4>
-            <a href="/store">Store</a>
-            <a href="/blog">Blog</a>
             <a href="/#how">How it works</a>
             <a href="/#curriculum">Curriculum</a>
           </div>
           <div>
             <h4>Explore</h4>
             <a href="/role-prep">Prep by Role</a>
-            <a href="/interview-questions">All Topics</a>
-            <a href="/pricing">Plans</a>
+            <a href="/lesson">Lessons</a>
           </div>
           <div>
             <h4>Legal</h4>
