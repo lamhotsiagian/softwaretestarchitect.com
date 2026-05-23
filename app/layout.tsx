@@ -1,19 +1,94 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import { absoluteUrl, jsonLd, primaryNav, siteDescription, siteName, siteUrl } from "./seo";
 
 export const metadata: Metadata = {
-  title: "Software Test Architect | QA/SDET Interview Prep & AI Practice",
-  description:
-    "AI-powered QA/SDET mock interviews, resume studio, automation toolkits, and test architecture learning resources from softwaretestarchitect.com.",
-  metadataBase: new URL("https://softwaretestarchitect.com"),
-  openGraph: {
-    title: "Software Test Architect",
-    description:
-      "Practice QA/SDET interviews, sharpen automation skills, and prepare with AI-driven test engineering resources.",
-    url: "https://softwaretestarchitect.com",
-    siteName: "Software Test Architect",
-    type: "website",
+  title: {
+    default: "Software Test Architect | QA/SDET Interview Prep",
+    template: "%s | Software Test Architect",
   },
+  description: siteDescription,
+  metadataBase: new URL(siteUrl),
+  applicationName: siteName,
+  authors: [{ name: "Lamhot Siagian", url: absoluteUrl("/") }],
+  creator: "Lamhot Siagian",
+  publisher: siteName,
+  category: "Education",
+  keywords: [
+    "QA interview prep",
+    "SDET interview questions",
+    "software testing interview",
+    "QA mock interview",
+    "test automation interview",
+    "Playwright interview questions",
+    "Selenium interview questions",
+    "API testing interview",
+    "test architect",
+  ],
+  alternates: {
+    canonical: "/",
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
+  openGraph: {
+    title: "Software Test Architect | QA/SDET Interview Prep",
+    description: siteDescription,
+    url: siteUrl,
+    siteName,
+    type: "website",
+    locale: "en_US",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Software Test Architect | QA/SDET Interview Prep",
+    description: siteDescription,
+  },
+};
+
+const organizationSchema = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: siteName,
+  url: siteUrl,
+  sameAs: ["https://github.com/Test-Architect/"],
+  founder: {
+    "@type": "Person",
+    name: "Lamhot Siagian",
+    jobTitle: "Senior SDET and Test Architect",
+  },
+};
+
+const websiteSchema = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: siteName,
+  url: siteUrl,
+  description: siteDescription,
+  publisher: {
+    "@type": "Organization",
+    name: siteName,
+  },
+};
+
+const navigationSchema = {
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  name: "Software Test Architect primary navigation",
+  itemListElement: primaryNav.map((item, index) => ({
+    "@type": "SiteNavigationElement",
+    position: index + 1,
+    name: item.name,
+    url: absoluteUrl(item.path),
+  })),
 };
 
 function Header() {
@@ -22,20 +97,23 @@ function Header() {
       <div className="shell nav">
         <a className="logo" href="/" aria-label="Software Test Architect home">
           <span className="logo-mark">STA</span>
-          <span>softwaretestarchitect.com</span>
+          <span>STA / QA PREP</span>
         </a>
+
         <nav className="nav-links" aria-label="Main navigation">
-          <a href="/#how">How it works</a>
+          <a href="/#curriculum">Curriculum</a>
           <a href="/mock">Mock Interview</a>
           <a href="/role-prep">Role Q&amp;A</a>
           <a href="/interview-questions">Questions</a>
           <a href="/store">Store</a>
           <a href="/blog">Blog</a>
           <a href="/pricing">Pricing</a>
+          <a href="https://github.com/Test-Architect/" aria-label="GitHub" target="_blank" rel="noopener noreferrer">[GitHub]</a>
         </nav>
+
         <div className="nav-actions">
-          <a className="btn btn-small" href="/pricing">Plans</a>
-          <a className="btn btn-primary btn-small" href="/mock">Start free</a>
+          <a className="btn btn-small btn-ghost" href="/pricing">Plans</a>
+          <a className="btn btn-small btn-primary" href="/mock">Start practising free</a>
         </div>
       </div>
     </header>
@@ -46,6 +124,11 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html lang="en">
       <body>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: jsonLd([organizationSchema, websiteSchema, navigationSchema]) }}
+        />
+        <a href="#main-content" className="btn btn-small" style={{ position: "absolute", left: -9999 }}>Skip to main content</a>
         <Header />
         {children}
       </body>

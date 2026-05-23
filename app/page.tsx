@@ -1,98 +1,346 @@
-import { blogPosts, companies, comparison, coverage, faqs, pricing, products, steps } from "./data";
+"use client";
 
+import { useState } from "react";
+import {
+  blogPosts,
+  companies,
+  comparison,
+  faqs,
+  pricing,
+  products,
+  rolePrep,
+  steps,
+} from "./data";
+import { absoluteUrl, jsonLd, siteName } from "./seo";
+
+const homePageSchema = {
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  name: "Software Test Architect QA Interview Prep",
+  url: absoluteUrl("/"),
+  description:
+    "QA and SDET interview prep with mock interviews, role-based question banks, automation resources, pricing, store, and blog.",
+  isPartOf: {
+    "@type": "WebSite",
+    name: siteName,
+    url: absoluteUrl("/"),
+  },
+  about: [
+    "QA interview prep",
+    "SDET interview questions",
+    "test automation interviews",
+    "software testing career resources",
+  ],
+  mainEntity: {
+    "@type": "ItemList",
+    name: "Software Test Architect sitelinks",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Free QA Mock Interview", url: absoluteUrl("/mock") },
+      { "@type": "ListItem", position: 2, name: "Role-Based Q&A", url: absoluteUrl("/role-prep") },
+      { "@type": "ListItem", position: 3, name: "QA Interview Questions", url: absoluteUrl("/interview-questions") },
+      { "@type": "ListItem", position: 4, name: "Pricing", url: absoluteUrl("/pricing") },
+      { "@type": "ListItem", position: 5, name: "Store", url: absoluteUrl("/store") },
+      { "@type": "ListItem", position: 6, name: "Blog", url: absoluteUrl("/blog") },
+    ],
+  },
+};
+
+const homeFaqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: faqs.map((item) => ({
+    "@type": "Question",
+    name: item.q,
+    acceptedAnswer: {
+      "@type": "Answer",
+      text: item.a,
+    },
+  })),
+};
+
+/* ─── Curriculum / tracks ───────────────────────────────────────────────── */
+function CurriculumSection() {
+  const [openTracks, setOpenTracks] = useState<Record<string, boolean>>({});
+
+  function toggle(id: string) {
+    setOpenTracks((p) => ({ ...p, [id]: !p[id] }));
+  }
+
+  return (
+    <section className="section" id="curriculum">
+      <div className="shell">
+        <div className="section-label">CURRICULUM · 8 TRACKS · 80 QUESTIONS</div>
+        <h2>Interview prep by role. Every question ranked.</h2>
+        <p className="section-desc">
+          Tap a track to expand its question set. Each question ships with a
+          scored answer rubric calibrated to that role's hiring loop.
+        </p>
+
+        <div className="status-legend" style={{ marginTop: 20 }}>
+          <span className="status-dot"><span className="dot-circle done" />Complete</span>
+          <span className="status-dot"><span className="dot-circle wip" />In progress</span>
+          <span className="status-dot"><span className="dot-circle plan" />Planned</span>
+        </div>
+
+        <div className="curriculum">
+          {rolePrep.map((role, idx) => {
+            const isOpen = !!openTracks[role.id];
+            return (
+              <div className="track" key={role.id}>
+                <button
+                  className={`track-header ${isOpen ? "open" : ""}`}
+                  onClick={() => toggle(role.id)}
+                  aria-expanded={isOpen}
+                >
+                  <span className="track-num">{String(idx).padStart(2, "0")}</span>
+                  <span className="track-icon">{role.icon}</span>
+                  <span className="track-name">{role.title}</span>
+                  <span className="track-tagline">{role.tagline}</span>
+                  <span className="track-count">{role.qas.length} questions</span>
+                  <span className="track-chevron" aria-hidden="true">▼</span>
+                </button>
+
+                <div className={`track-body ${isOpen ? "open" : ""}`}>
+                  <table className="q-table" aria-label={`${role.title} questions`}>
+                    <thead>
+                      <tr>
+                        <th>#</th>
+                        <th>Question</th>
+                        <th>Level</th>
+                        <th>Status</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {role.qas.map((qa, qi) => {
+                        const level = qi < 3 ? "entry" : qi < 7 ? "mid" : "senior";
+                        const levelLabel = qi < 3 ? "Entry" : qi < 7 ? "Mid" : "Senior";
+                        return (
+                          <tr key={qi}>
+                            <td className="q-num-cell">{String(qi + 1).padStart(2, "0")}</td>
+                            <td className="q-text">{qa.q}</td>
+                            <td>
+                              <span className={`q-diff ${level}`}>{levelLabel}</span>
+                            </td>
+                            <td>
+                              <span className="status-dot">
+                                <span className={`dot-circle ${qi < 5 ? "done" : qi < 8 ? "wip" : "plan"}`} />
+                                {qi < 5 ? "Ready" : qi < 8 ? "Scoring" : "Planned"}
+                              </span>
+                            </td>
+                          </tr>
+                        );
+                      })}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+
+        <p style={{ marginTop: 16, fontFamily: "var(--mono)", fontSize: ".72rem", color: "var(--muted-2)", textTransform: "uppercase", letterSpacing: ".08em" }}>
+          Indexed questions: {rolePrep.reduce((s, r) => s + r.qas.length, 0)}
+        </p>
+      </div>
+    </section>
+  );
+}
+
+/* ─── Hero ───────────────────────────────────────────────────────────────── */
 function Hero() {
   return (
     <section className="hero">
-      <div className="shell hero-grid">
-        <div>
-          <span className="kicker">MISSION.00 / BUILT FOR QA, SDET & TEST ARCHITECTS</span>
-          <h1>
-            Nail your QA interview with <span className="gradient-text">AI that understands test engineering.</span>
-          </h1>
-          <p className="hero-copy">
-            Practice realistic SDET, automation, API, CI/CD, performance, mobile, and AI-driven testing interviews. Get scored like a senior QA hiring panel would score you — not like a generic chatbot.
-          </p>
-          <div className="hero-actions">
-            <a className="btn btn-primary" href="/mock">Start your free mock interview</a>
-            <a className="btn" href="#how">See how it works</a>
-          </div>
-          <p className="trial-note">FREE.TO.START · 7.DAY.TRIAL ON PAID PLANS · NO FABRICATED EXPERIENCE</p>
-          <div className="metric-strip">
-            <div className="metric"><strong>8</strong><span>QA/SDET interview tracks</span></div>
-            <div className="metric"><strong>6</strong><span>scoring dimensions</span></div>
-            <div className="metric"><strong>24/7</strong><span>on-demand practice</span></div>
-          </div>
-        </div>
-        <div className="terminal-card" aria-label="Interview preview card">
-          <div className="terminal-top"><span className="dot" /><span className="dot" /><span className="dot" /> interview-session.ts</div>
-          <div className="interview-preview">
-            <span className="preview-label">LIVE MOCK · SENIOR SDET</span>
-            <p className="question">Your Playwright test suite fails only in CI. Walk me through your triage plan, the telemetry you would inspect, and how you would prevent recurrence.</p>
-            <div className="score-grid">
-              <div className="score"><span>Technical accuracy</span><strong>91%</strong></div>
-              <div className="score"><span>Coverage thinking</span><strong>88%</strong></div>
-              <div className="score"><span>Clarity</span><strong>94%</strong></div>
-              <div className="score"><span>Seniority signal</span><strong>86%</strong></div>
-            </div>
-            <div className="feedback">Strong root-cause workflow. Add a clearer rollback decision and flake quarantine policy for principal-level signal.</div>
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function LogoCloud() {
-  return (
-    <section className="logo-cloud">
       <div className="shell">
-        <p>Interviewing at — trademarks belong to their respective owners. No affiliation implied.</p>
+        <p className="hero-meta">
+          <span>STA.000</span> · interview prep v1.0 · 8 tracks · MIT
+        </p>
+        <h1>
+          QA Interview Prep<br />
+          <em>from Scratch.</em>
+        </h1>
+        <p className="hero-sub">
+          80 questions. 8 roles. Every answer built from real hiring-panel
+          rubrics before a single generic chatbot gets consulted.
+        </p>
+        <p className="hero-by">
+          Maintained by <a href="#founder">Lamhot Siagian</a> · Senior SDET &amp; Test Architect.
+          Run live on your next interview.
+        </p>
+        <div className="hero-actions">
+          <a className="btn btn-primary" href="/mock">Start free mock interview</a>
+          <a className="btn btn-ghost" href="#curriculum">Browse curriculum</a>
+        </div>
+        <p className="hero-note">FREE.TO.START · 7.DAY.TRIAL ON PAID PLANS · NO FABRICATED ANSWERS</p>
+      </div>
+    </section>
+  );
+}
+
+/* ─── Company strip ──────────────────────────────────────────────────────── */
+function CompanyStrip() {
+  return (
+    <div className="company-strip">
+      <div className="shell">
+        <p className="company-label">INTERVIEWING.AT — trademarks of respective owners</p>
         <div className="chips">
-          {companies.map((company) => <span className="chip" key={company}>{company}</span>)}
+          {companies.map((c) => <span className="chip" key={c}>{c}</span>)}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/* ─── Mission / how this works ───────────────────────────────────────────── */
+function Mission() {
+  return (
+    <section className="mission">
+      <div className="shell">
+        <div className="mission-inner">
+          <p className="mission-label">HOW.THIS.WORKS</p>
+          <div className="mission-body">
+            <h2>Most QA prep teaches the wrong signals.</h2>
+            <p>
+              A LeetCode algorithm here, a generic behavioral framework there, a
+              "what is Selenium?" question somewhere else. The pieces never line
+              up with what a real QA hiring panel actually asks. You demo a
+              Playwright suite but can't explain its fixture strategy. You list
+              Appium on your resume but can't defend a device-farm architecture
+              decision.
+            </p>
+            <p>
+              This is the spine. 8 tracks, 80 questions, calibrated answers for
+              Manual QA through Test Architecture leads. Linear test theory at
+              one end, autonomous CI/CD quality gates at the other. Every
+              question built from real interview patterns. Every answer scored
+              across dimensions a senior QA hiring manager would actually use.
+            </p>
+            <p>
+              Run the mock interview, get your score, review the rubric, keep
+              the artifact. No five-minute explainer videos. No copy-paste
+              resumes. No fabricated experience. Free, structured, and built to
+              run the day before your interview.
+            </p>
+          </div>
         </div>
       </div>
     </section>
   );
 }
 
+/* ─── Progress stats ─────────────────────────────────────────────────────── */
+function StatsStrip() {
+  const stats = [
+    { label: "Tracks", value: "8 / 8", pct: 100 },
+    { label: "Questions", value: "80 / 80", pct: 100 },
+    { label: "Scoring dimensions", value: "6", pct: 100 },
+    { label: "Languages", value: "4", pct: 100 },
+  ];
+  return (
+    <div className="stats-strip">
+      {stats.map((s) => (
+        <div className="stat-item" key={s.label}>
+          <div className="stat-label">{s.label}</div>
+          <div className="stat-bar-wrap">
+            <div className="stat-bar" style={{ width: `${s.pct}%` }} />
+          </div>
+          <div className="stat-value"><strong>{s.value}</strong></div>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+/* ─── How it works (3 steps) ─────────────────────────────────────────────── */
 function HowItWorks() {
   return (
     <section className="section" id="how">
       <div className="shell">
-        <div className="section-head">
-          <span className="eyebrow">RUN.SEQUENCE / 3 STEPS TO INTERVIEW-READY</span>
-          <h2>From scattered prep to interview-ready.</h2>
-          <p>No generic questions. No vague advice. A focused workflow designed for software testers, QA engineers, SDETs, and test architects.</p>
-        </div>
-        <div className="grid-3">
+        <div className="section-label">RUN.SEQUENCE / 3 STEPS TO INTERVIEW-READY</div>
+        <h2>From zero to interview-ready.</h2>
+        <p className="section-desc">
+          No fluff. No generic prep. Three steps designed specifically for QA
+          engineers, SDETs, and test architects.
+        </p>
+        <div className="feat-grid" style={{ gridTemplateColumns: "repeat(3,1fr)", marginTop: 28 }}>
           {steps.map((step) => (
-            <article className="card" key={step.index}>
-              <span className="index">[{step.index}]</span>
+            <div className="feat-card" key={step.index}>
+              <p className="preview-label" style={{ marginTop: 0, marginBottom: 8 }}>[{step.index}]</p>
               <h3>{step.title}</h3>
               <p>{step.body}</p>
-              <span className="feature-tag">{step.tag}</span>
-            </article>
+              <span className="feat-tag">{step.tag}</span>
+            </div>
           ))}
+        </div>
+        <div style={{ marginTop: 24 }}>
+          <a className="btn btn-primary" href="/mock">Start your free QA interview</a>
+          <span style={{ marginLeft: 12, fontFamily: "var(--mono)", fontSize: ".72rem", color: "var(--muted-2)", textTransform: "uppercase", letterSpacing: ".08em" }}>
+            FREE.TO.START · 7.DAY.TRIAL
+          </span>
         </div>
       </div>
     </section>
   );
 }
 
+/* ─── Comparison ─────────────────────────────────────────────────────────── */
 function Comparison() {
   return (
     <section className="section">
       <div className="shell">
-        <div className="section-head">
-          <span className="eyebrow">DIFF.01 / QA SPECIFICITY</span>
-          <h2>Built for QA — not recycled from generic interview prep.</h2>
-          <p>The product strategy mirrors how real QA hiring loops evaluate test architecture, communication, risk thinking, and automation maturity.</p>
+        <div className="section-label">DIFF.01 / QA SPECIFICITY</div>
+        <h2>Built for QA interview prep.</h2>
+        <p className="section-desc">
+          See how a QA-specific platform compares to generic interview tools.
+        </p>
+        <div className="compare-wrap">
+          <table className="compare-table">
+            <thead>
+              <tr>
+                <th>Criteria</th>
+                <th>Generic AI tool</th>
+                <th>Software Test Architect</th>
+              </tr>
+            </thead>
+            <tbody>
+              {comparison.map(([crit, gen, sta]) => (
+                <tr key={crit}>
+                  <td>{crit}</td>
+                  <td>{gen}</td>
+                  <td className="sta-col">{sta}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
         </div>
-        <div className="compare" role="table" aria-label="Generic AI versus Software Test Architect comparison">
-          <div className="compare-row head" role="row"><div>Criteria</div><div>Generic AI</div><div>Software Test Architect</div></div>
-          {comparison.map(([criteria, generic, sta]) => (
-            <div className="compare-row" role="row" key={criteria}>
-              <div>{criteria}</div><div>{generic}</div><div>{sta}</div>
+      </div>
+    </section>
+  );
+}
+
+/* ─── Features / coverage ────────────────────────────────────────────────── */
+function Coverage() {
+  const items = [
+    { icon: "⚙️", title: "Knows automation", body: "Page objects, fixtures, selectors, parallel execution, CI integration. Real Playwright, Selenium, and Cypress questions — not theory.", tag: "PLAYWRIGHT.SELENIUM.CYPRESS" },
+    { icon: "🔌", title: "Knows API testing", body: "REST, GraphQL, contract tests, schema validation, auth flows, idempotency, and service virtualization.", tag: "POSTMAN.PACT.RESTASSURED" },
+    { icon: "🚀", title: "Knows CI/CD", body: "Pipeline design, test sharding, flaky-test quarantine, deployment gates, rollback signals, and build diagnostics.", tag: "GITHUB.ACTIONS.JENKINS" },
+    { icon: "📱", title: "Knows mobile", body: "iOS, Android, Appium, emulator/simulator strategy, device farms, biometrics, and release readiness.", tag: "IOS.ANDROID.APPIUM" },
+  ];
+  return (
+    <section className="section">
+      <div className="shell">
+        <div className="section-label">STACK.COVERAGE / FULL QA SPECTRUM</div>
+        <h2>Built for QA engineers. Every level. Every framework.</h2>
+        <p className="section-desc">
+          Every question, category, and score reflects how QA hiring managers
+          actually evaluate candidates.
+        </p>
+        <div className="feat-grid" style={{ marginTop: 24 }}>
+          {items.map((item) => (
+            <div className="feat-card" key={item.title}>
+              <p style={{ fontSize: "1.5rem", margin: "0 0 8px" }}>{item.icon}</p>
+              <h3>{item.title}</h3>
+              <p>{item.body}</p>
+              <span className="feat-tag">{item.tag}</span>
             </div>
           ))}
         </div>
@@ -101,131 +349,64 @@ function Comparison() {
   );
 }
 
-function Coverage() {
-  return (
-    <section className="section">
-      <div className="shell">
-        <div className="section-head">
-          <span className="eyebrow">STACK.COVERAGE / FULL QA SPECTRUM</span>
-          <h2>Every level. Every testing layer. Every modern QA signal.</h2>
-          <p>Use the same platform for entry-level QA prep, senior SDET system design, automation portfolio reviews, and AI-driven testing topics.</p>
-        </div>
-        <div className="grid-3">
-          {coverage.map((item) => (
-            <article className="card feature-card" key={item.title}>
-              <h3>{item.title}</h3>
-              <p>{item.body}</p>
-              <span className="feature-tag">{item.tag}</span>
-            </article>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
+/* ─── Founder / colophon ─────────────────────────────────────────────────── */
 function Founder() {
   return (
-    <section className="section">
-      <div className="shell founder">
-        <div className="profile">
-          <div className="avatar">LS</div>
-          <div>
-            <h3>Lamhot Siagian</h3>
-            <p>Founder · Software Test Architect</p>
-            <p>Senior SDET, AI-driven automation, mobile/device testing, Playwright, Cypress, Appium, CI/CD, and test architecture.</p>
+    <section className="colophon" id="founder">
+      <div className="shell">
+        <div className="colophon-inner">
+          <p className="colophon-label">FOUNDER.LOG / WHY.THIS.EXISTS</p>
+          <div className="colophon-body">
+            <blockquote>
+              "Most QA candidates don't fail because they lack experience. They
+              fail because they can't explain their testing decisions like an
+              architect."
+            </blockquote>
+            <p>
+              I've been a Senior SDET and Test Architect for 9+ years. I've sat
+              on both sides of the interview table. Nothing out there actually
+              prepared QA engineers for QA interviews — so I built it.
+              Structured mock interviews. Targeted rubric feedback. Reusable
+              answer frameworks. Career assets. And toolkits for real automation
+              work.
+            </p>
+            <div className="colophon-attr">
+              <div className="colophon-avatar">LS</div>
+              <div>
+                <h4>Lamhot Siagian</h4>
+                <p>FOUNDER · SENIOR SDET · TEST ARCHITECT</p>
+              </div>
+            </div>
+            <div className="clone-block">
+              <code>softwaretestarchitect.com/mock</code>
+              <button className="copy-btn" onClick={() => { navigator.clipboard?.writeText("https://softwaretestarchitect.com/mock"); }}>cp</button>
+            </div>
           </div>
         </div>
-        <div className="card">
-          <span className="eyebrow">FOUNDER.LOG / WHY THIS EXISTS</span>
-          <p className="quote">“Most QA candidates do not fail because they lack experience. They fail because they cannot explain their testing decisions like an architect.”</p>
-          <p>Software Test Architect turns that gap into a practice system: structured mock interviews, targeted feedback, reusable answer frameworks, career assets, and toolkits for real automation work.</p>
-          <div className="metric-strip">
-            <div className="metric"><strong>9+</strong><span>years in automation/testing</span></div>
-            <div className="metric"><strong>AI</strong><span>driven test education</span></div>
-            <div className="metric"><strong>SDET</strong><span>interview prep focus</span></div>
-          </div>
-        </div>
       </div>
     </section>
   );
 }
 
-function RoleQABanner() {
-  const roles = [
-    { icon: "🔍", title: "Manual QA" },
-    { icon: "⚙️", title: "SDET" },
-    { icon: "🎭", title: "Playwright" },
-    { icon: "🔌", title: "API Tester" },
-    { icon: "🧭", title: "QA Lead" },
-    { icon: "🌐", title: "Selenium" },
-    { icon: "🤖", title: "Android" },
-    { icon: "🍎", title: "iOS" },
-  ];
-  return (
-    <section className="section">
-      <div className="shell">
-        <div className="section-head">
-          <span className="eyebrow">ROLE.PREP / 8 SPECIALIST TRACKS</span>
-          <h2>Top 10 Q&amp;As for every QA and SDET role.</h2>
-          <p>Study the exact questions hiring panels ask — with expert-level answers tailored to your specialty. Manual QA, SDET, Playwright, API, Selenium, Android, iOS, and QA leadership.</p>
-        </div>
-        <div className="grid-4" style={{ marginBottom: 28 }}>
-          {roles.map((role) => (
-            <a key={role.title} href="/role-prep" className="card" style={{ textAlign: "center", padding: "22px 16px", textDecoration: "none", display: "flex", flexDirection: "column", alignItems: "center", gap: 10 }}>
-              <span style={{ fontSize: "1.9rem" }}>{role.icon}</span>
-              <span style={{ fontWeight: 800, fontSize: "1rem", letterSpacing: "-0.02em" }}>{role.title}</span>
-              <span className="feature-tag">10 Q&amp;As</span>
-            </a>
-          ))}
-        </div>
-        <div style={{ textAlign: "center" }}>
-          <a className="btn btn-primary" href="/role-prep">Browse all role Q&amp;As →</a>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function CareerSuite() {
-  return (
-    <section className="section">
-      <div className="shell">
-        <div className="section-head">
-          <span className="eyebrow">CAREER.SUITE / BEYOND MOCK INTERVIEWS</span>
-          <h2>The full QA job hunt — interview, resume, cover letter, and application tracking.</h2>
-          <p>Turn preparation into a repeatable operating system for applications, portfolio evidence, interview readiness, and hiring-panel communication.</p>
-        </div>
-        <div className="grid-3">
-          <article className="card"><h3>Resume Studio</h3><p>Score resumes against QA signal, ATS parseability, achievement framing, JD match, structure, and red flags.</p><span className="feature-tag">NO.FABRICATION</span></article>
-          <article className="card"><h3>Cover Letter Studio</h3><p>Generate role-specific cover letters from verified resume content and a selected tone: concise, warm, technical, or executive.</p><span className="feature-tag">TONE.PICK + PDF</span></article>
-          <article className="card"><h3>Application Board</h3><p>Track roles from applied to offer, connect each role to its resume, cover letter, mock sessions, and upcoming interview dates.</p><span className="feature-tag">APPLIED → OFFER</span></article>
-        </div>
-      </div>
-    </section>
-  );
-}
-
+/* ─── Pricing ────────────────────────────────────────────────────────────── */
 function Pricing() {
   return (
     <section className="section" id="pricing">
       <div className="shell">
-        <div className="section-head">
-          <span className="eyebrow">PRICING / SIMPLE PLANS</span>
-          <h2>Start free. Scale when interviews get serious.</h2>
-          <p>Use this as a pricing UI template. Connect Stripe checkout when the product plans are finalized.</p>
-        </div>
-        <div className="grid-4 pricing">
+        <div className="section-label">PRICING / NO.FINE.PRINT</div>
+        <h2>Simple pricing, real trial.</h2>
+        <p className="section-desc">Start your 7-day free trial. No charge today.</p>
+        <div className="pricing-grid">
           {pricing.map((plan) => (
-            <article className={`card price-card ${plan.featured ? "featured" : ""}`} key={plan.tier}>
-              <span className="badge">{plan.label}</span>
-              <h3>{plan.tier}</h3>
-              <div className="price">{plan.price} <small>{plan.period}</small></div>
-              <ul>
-                {plan.features.map((feature) => <li key={feature}>{feature}</li>)}
+            <div className={`price-card ${plan.featured ? "featured" : ""}`} key={plan.tier}>
+              <p className="price-tier">{plan.label}</p>
+              <p className="price-amount">{plan.price}</p>
+              <p className="price-period">{plan.period}</p>
+              <ul className="price-features">
+                {plan.features.map((f) => <li key={f}>{f}</li>)}
               </ul>
-              <div style={{ marginTop: 22 }}><a className={plan.featured ? "btn btn-primary" : "btn"} href="/mock">{plan.cta}</a></div>
-            </article>
+              <a className="btn" href="/mock">{plan.cta}</a>
+            </div>
           ))}
         </div>
       </div>
@@ -233,24 +414,96 @@ function Pricing() {
   );
 }
 
-function Products() {
+/* ─── Products / toolkits ────────────────────────────────────────────────── */
+function Toolkits() {
   return (
     <section className="section">
       <div className="shell">
-        <div className="section-head">
-          <span className="eyebrow">TOOLKITS / QA CAREER</span>
-          <h2>Go beyond mock interviews with practical QA toolkits.</h2>
-          <p>Digital products, framework packs, interview vaults, and AI-driven testing resources for software testers and SDETs.</p>
+        <div className="section-label">TOOLKITS / QA.CAREER</div>
+        <h2>Go beyond mock interviews with career toolkits.</h2>
+        <p className="section-desc">
+          800+ interview Q&amp;A, Playwright framework projects, API testing
+          guides, and a manual-to-automation roadmap. From $19 with instant
+          download.
+        </p>
+        <div className="feat-grid" style={{ gridTemplateColumns: "repeat(3,1fr)", marginTop: 24 }}>
+          {products.slice(0, 3).map((p) => (
+            <div className="feat-card" key={p.title} style={{ display: "flex", flexDirection: "column" }}>
+              <p className="preview-label" style={{ marginTop: 0, marginBottom: 8 }}>{p.price}</p>
+              <h3 style={{ marginTop: 0 }}>{p.title}</h3>
+              <p style={{ fontSize: ".82rem", marginBottom: 12 }}>{p.subtitle}</p>
+              <ul style={{ margin: 0, padding: 0, listStyle: "none", display: "grid", gap: 6, marginTop: "auto" }}>
+                {p.bullets.map((b) => (
+                  <li key={b} style={{ fontSize: ".8rem", color: "var(--muted)" }}>
+                    <span style={{ color: "var(--accent)", fontFamily: "var(--mono)", marginRight: 6 }}>↳</span>{b}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
         </div>
-        <div className="grid-3">
-          {products.map((product) => (
-            <article className="card product-card" key={product.title}>
-              <div className="thumb">{product.title}</div>
-              <span className="badge">{product.price}</span>
-              <h3>{product.title}</h3>
-              <p>{product.subtitle}</p>
-              <ul>{product.bullets.map((bullet) => <li key={bullet}>{bullet}</li>)}</ul>
-            </article>
+        <p style={{ marginTop: 16 }}>
+          <a className="btn" href="/store">Browse the store</a>
+          <span style={{ marginLeft: 12, fontFamily: "var(--mono)", fontSize: ".7rem", color: "var(--muted-2)", textTransform: "uppercase", letterSpacing: ".08em" }}>
+            LIFETIME.ACCESS · FREE.UPDATES.FOREVER
+          </span>
+        </p>
+      </div>
+    </section>
+  );
+}
+
+/* ─── Index / SEO nav ────────────────────────────────────────────────────── */
+function IndexNav() {
+  const cols = [
+    {
+      label: "BY.ROLE",
+      items: rolePrep.map((r) => ({ label: `${r.icon} ${r.title}`, href: "/role-prep" })),
+    },
+    {
+      label: "BY.TOPIC",
+      items: [
+        { label: "QA Mock Interview", href: "/mock" },
+        { label: "SDET Interview Prep", href: "/role-prep" },
+        { label: "Automation Testing", href: "/interview-questions" },
+        { label: "API Testing Interview", href: "/interview-questions" },
+        { label: "Interview Questions", href: "/interview-questions" },
+        { label: "Browse all topics →", href: "/interview-questions" },
+      ],
+    },
+    {
+      label: "RESOURCES",
+      items: [
+        { label: "Blog", href: "/blog" },
+        { label: "Store", href: "/store" },
+        { label: "Interview Questions", href: "/interview-questions" },
+        { label: "Pricing", href: "/pricing" },
+        { label: "How it works", href: "/#how" },
+      ],
+    },
+  ];
+
+  return (
+    <section className="section">
+      <div className="shell">
+        <div className="section-label">INDEX / PREP.BY.PATH</div>
+        <h2>Explore QA interview prep.</h2>
+        <p className="section-desc">Prep by role, topic, or resource — everything in one place.</p>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(3,1fr)", gap: 24, marginTop: 28 }}>
+          {cols.map((col) => (
+            <div key={col.label}>
+              <p style={{ fontFamily: "var(--mono)", fontSize: ".68rem", textTransform: "uppercase", letterSpacing: ".1em", color: "var(--muted-2)", margin: "0 0 10px" }}>{col.label}</p>
+              <ul style={{ margin: 0, padding: 0, listStyle: "none", display: "grid", gap: 6 }}>
+                {col.items.map((item) => (
+                  <li key={item.label}>
+                    <a href={item.href} style={{ fontSize: ".875rem", color: "var(--muted)" }}
+                      onMouseEnter={(e) => (e.currentTarget.style.color = "var(--text)")}
+                      onMouseLeave={(e) => (e.currentTarget.style.color = "var(--muted)")}
+                    >{item.label}</a>
+                  </li>
+                ))}
+              </ul>
+            </div>
           ))}
         </div>
       </div>
@@ -258,22 +511,23 @@ function Products() {
   );
 }
 
+/* ─── Blog ───────────────────────────────────────────────────────────────── */
 function Blog() {
   return (
     <section className="section">
       <div className="shell">
-        <div className="section-head">
-          <span className="eyebrow">READING / BLOG INDEX</span>
-          <h2>SEO-ready content paths for QA search traffic.</h2>
-          <p>Use these as starter article cards for interview preparation, automation frameworks, API testing, and AI-driven quality engineering.</p>
-        </div>
+        <div className="section-label">READING / BLOG</div>
+        <h2>QA engineering deep-dives.</h2>
         <div className="blog-list">
           {blogPosts.map((post) => (
-            <article className="blog-item" key={post.title}>
-              <time>{post.date}</time>
-              <div><h3>{post.title}</h3><p>{post.body}</p></div>
+            <div className="blog-row" key={post.title}>
+              <span className="blog-date">{post.date}</span>
+              <div>
+                <h3>{post.title}</h3>
+                <p>{post.body}</p>
+              </div>
               <a className="btn btn-small" href="/blog">Read</a>
-            </article>
+            </div>
           ))}
         </div>
       </div>
@@ -281,66 +535,124 @@ function Blog() {
   );
 }
 
+/* ─── FAQ ────────────────────────────────────────────────────────────────── */
 function FAQ() {
   return (
     <section className="section">
       <div className="shell">
-        <div className="section-head">
-          <span className="eyebrow">FAQ.LOG</span>
-          <h2>Frequently asked questions.</h2>
-          <p>Clear answers for users, buyers, and future implementation work.</p>
-        </div>
+        <div className="section-label">FAQ.LOG</div>
+        <h2>Frequently asked questions.</h2>
         <div className="faq">
-          {faqs.map((item) => (
+          {faqs.map((item, i) => (
             <details key={item.q}>
-              <summary>{item.q}</summary>
+              <summary>
+                <span className="faq-num">{String(i + 1).padStart(2, "0")}</span>
+                {item.q}
+              </summary>
               <p>{item.a}</p>
             </details>
           ))}
-        </div>
-        <div className="cta">
-          <div>
-            <h2>Your next QA interview is coming.</h2>
-            <p>Stop guessing. Practice the exact signals hiring teams evaluate: test architecture, automation tradeoffs, communication, and delivery risk.</p>
-          </div>
-          <a className="btn btn-primary" href="/mock">Start practicing free</a>
         </div>
       </div>
     </section>
   );
 }
 
+/* ─── Final CTA ──────────────────────────────────────────────────────────── */
+function FinalCTA() {
+  return (
+    <section className="cta-banner">
+      <div className="shell">
+        <p className="section-label" style={{ justifyContent: "center" }}>EXEC.NOW</p>
+        <h2>Your next QA interview is coming.</h2>
+        <p>
+          Join QA engineers who stopped guessing and started practising with a
+          platform that actually knows the craft.
+        </p>
+        <a className="btn btn-primary" href="/mock">Start your free QA interview</a>
+        <p className="cta-note">FREE.TO.START · 7.DAY.TRIAL ON PAID PLANS</p>
+      </div>
+    </section>
+  );
+}
+
+/* ─── Footer ─────────────────────────────────────────────────────────────── */
 function Footer() {
   return (
     <footer className="footer">
-      <div className="shell footer-grid">
-        <div>
-          <a className="logo" href="/"><span className="logo-mark">STA</span><span>softwaretestarchitect.com</span></a>
-          <p>Software Test Engineer Community · Interview Preparation · Design · Automation · Quality · AI Driven Test.</p>
+      <div className="shell">
+        <div className="footer-grid">
+          <div className="footer-brand">
+            <a className="logo" href="/">
+              <span className="logo-mark">STA</span>
+              softwaretestarchitect.com
+            </a>
+            <p>Software Test Engineer Community · Interview Preparation · Automation · AI-Driven Test.</p>
+          </div>
+          <div>
+            <h4>Interview Prep</h4>
+            <a href="/mock">QA Mock Interview</a>
+            <a href="/role-prep">Role Q&amp;A</a>
+            <a href="/interview-questions">Question Bank</a>
+            <a href="/pricing">Pricing</a>
+          </div>
+          <div>
+            <h4>Resources</h4>
+            <a href="/store">Store</a>
+            <a href="/blog">Blog</a>
+            <a href="/#how">How it works</a>
+            <a href="/#curriculum">Curriculum</a>
+          </div>
+          <div>
+            <h4>Explore</h4>
+            <a href="/role-prep">Prep by Role</a>
+            <a href="/interview-questions">All Topics</a>
+            <a href="/pricing">Plans</a>
+          </div>
+          <div>
+            <h4>Legal</h4>
+            <a href="#">Privacy Policy</a>
+            <a href="#">Terms of Service</a>
+            <a href="#">Contact</a>
+          </div>
         </div>
-        <div><h4>Interview Prep</h4><a href="/mock">QA Mock Interview</a><a href="/role-prep">Role Q&amp;A</a><a href="/interview-questions">Question Bank</a><a href="/pricing">Pricing</a></div>
-        <div><h4>Resources</h4><a href="/store">Store</a><a href="/blog">Blog</a><a href="/#how">How it works</a></div>
-        <div><h4>Legal</h4><a href="#">Privacy Policy</a><a href="#">Terms of Service</a><a href="#">Contact</a></div>
+        <div className="footer-bottom">
+          <span>
+            <a className="logo" href="/" style={{ gap: 6 }}>
+              <span className="logo-mark" style={{ width: 22, height: 22, fontSize: ".62rem", borderRadius: 6 }}>STA</span>
+              softwaretestarchitect.com
+            </a>
+          </span>
+          <span>
+            <a href="#">BACK.TO.TOP ↑</a>
+          </span>
+          <span>© 2026 SOFTWARETESTARCHITECT</span>
+        </div>
       </div>
     </footer>
   );
 }
 
+/* ─── Page ───────────────────────────────────────────────────────────────── */
 export default function HomePage() {
   return (
-    <main>
+    <main id="main-content">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd([homePageSchema, homeFaqSchema]) }} />
       <Hero />
-      <LogoCloud />
+      <CompanyStrip />
+      <Mission />
+      <StatsStrip />
+      <CurriculumSection />
       <HowItWorks />
       <Comparison />
       <Coverage />
-      <RoleQABanner />
       <Founder />
-      <CareerSuite />
       <Pricing />
-      <Products />
+      <Toolkits />
       <Blog />
+      <IndexNav />
       <FAQ />
+      <FinalCTA />
       <Footer />
     </main>
   );

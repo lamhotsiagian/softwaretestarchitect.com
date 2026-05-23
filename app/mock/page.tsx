@@ -44,7 +44,9 @@ const questionBank: Record<Category, string[]> = {
 };
 
 const keywords = [
-  "risk", "coverage", "root cause", "logs", "trace", "pipeline", "contract", "api", "automation", "flake", "data", "rollback", "monitoring", "owner", "metric", "priority", "tradeoff", "observability", "test pyramid", "ci", "cd", "parallel", "isolation", "requirements"
+  "risk", "coverage", "root cause", "logs", "trace", "pipeline", "contract", "api", "automation",
+  "flake", "data", "rollback", "monitoring", "owner", "metric", "priority", "tradeoff",
+  "observability", "test pyramid", "ci", "cd", "parallel", "isolation", "requirements",
 ];
 
 function pickQuestion(category: Category, difficulty: Difficulty, company: string) {
@@ -57,19 +59,13 @@ function scoreAnswer(answer: string, difficulty: Difficulty) {
   const normalized = answer.toLowerCase();
   const words = normalized.split(/\s+/).filter(Boolean).length;
   const hitCount = keywords.filter((word) => normalized.includes(word)).length;
-  const difficultyPenalty = { Entry: 0, Mid: 4, Senior: 8, Principal: 12 }[difficulty];
-  const depth = Math.min(96, 38 + Math.min(words, 220) * 0.16 + hitCount * 3 - difficultyPenalty);
-  const clarity = Math.min(96, 45 + Math.min(words, 160) * 0.15 + (answer.includes("1") || answer.includes("first") ? 6 : 0));
+  const dp = { Entry: 0, Mid: 4, Senior: 8, Principal: 12 }[difficulty];
+  const depth    = Math.min(96, 38 + Math.min(words, 220) * 0.16 + hitCount * 3 - dp);
+  const clarity  = Math.min(96, 45 + Math.min(words, 160) * 0.15 + (answer.includes("1") || answer.includes("first") ? 6 : 0));
   const coverage = Math.min(96, 40 + hitCount * 4 + (normalized.includes("edge") ? 6 : 0));
-  const seniority = Math.min(96, 35 + hitCount * 3.4 + (normalized.includes("tradeoff") ? 7 : 0) + (normalized.includes("owner") ? 5 : 0));
-  const overall = Math.round((depth + clarity + coverage + seniority) / 4);
-  return {
-    overall,
-    depth: Math.round(depth),
-    clarity: Math.round(clarity),
-    coverage: Math.round(coverage),
-    seniority: Math.round(seniority),
-  };
+  const seniority= Math.min(96, 35 + hitCount * 3.4 + (normalized.includes("tradeoff") ? 7 : 0) + (normalized.includes("owner") ? 5 : 0));
+  const overall  = Math.round((depth + clarity + coverage + seniority) / 4);
+  return { overall, depth: Math.round(depth), clarity: Math.round(clarity), coverage: Math.round(coverage), seniority: Math.round(seniority) };
 }
 
 export default function MockInterviewPage() {
@@ -80,59 +76,79 @@ export default function MockInterviewPage() {
   const [submitted, setSubmitted] = useState(false);
 
   const question = useMemo(() => pickQuestion(category, difficulty, company), [category, difficulty, company]);
-  const score = useMemo(() => scoreAnswer(answer, difficulty), [answer, difficulty]);
+  const score    = useMemo(() => scoreAnswer(answer, difficulty), [answer, difficulty]);
 
   return (
-    <main>
+    <main id="main-content">
       <section className="section">
         <div className="shell">
-          <div className="section-head">
-            <span className="eyebrow">MOCK.INTERVIEW / LOCAL DEMO</span>
-            <h2>Practice a QA/SDET mock interview.</h2>
-            <p>This page simulates the product workflow. Replace the local scoring logic with a real AI API when you connect production auth, billing, and model orchestration.</p>
-          </div>
-          <div className="card form-card">
+          <div className="section-label">MOCK.INTERVIEW / LOCAL DEMO</div>
+          <h2>Practice a QA/SDET mock interview.</h2>
+          <p className="section-desc">
+            This page simulates the product workflow. Replace the local scoring
+            logic with a real AI API when you connect production auth, billing,
+            and model orchestration.
+          </p>
+
+          <div style={{ maxWidth: 860, marginTop: 28, border: "1px solid var(--border)", borderRadius: "var(--radius)", padding: 28, background: "var(--bg-card)" }}>
             <div className="form-grid">
-              <label className="field">Category
+              <label className="field">
+                <span>Category</span>
                 <select value={category} onChange={(e) => { setCategory(e.target.value as Category); setSubmitted(false); }}>
-                  {Object.keys(questionBank).map((option) => <option key={option}>{option}</option>)}
+                  {Object.keys(questionBank).map((o) => <option key={o}>{o}</option>)}
                 </select>
               </label>
-              <label className="field">Difficulty
+              <label className="field">
+                <span>Difficulty</span>
                 <select value={difficulty} onChange={(e) => { setDifficulty(e.target.value as Difficulty); setSubmitted(false); }}>
-                  {(["Entry", "Mid", "Senior", "Principal"] as Difficulty[]).map((option) => <option key={option}>{option}</option>)}
+                  {(["Entry", "Mid", "Senior", "Principal"] as Difficulty[]).map((o) => <option key={o}>{o}</option>)}
                 </select>
               </label>
-              <label className="field">Target company style
-                <input value={company} onChange={(e) => { setCompany(e.target.value); setSubmitted(false); }} placeholder="Apple, Google, Meta..." />
+              <label className="field">
+                <span>Target company style</span>
+                <input type="text" value={company} onChange={(e) => { setCompany(e.target.value); setSubmitted(false); }} placeholder="Apple, Google, Meta…" />
               </label>
             </div>
 
             <div style={{ marginTop: 22 }}>
-              <span className="preview-label">QUESTION.01</span>
+              <p className="preview-label">QUESTION.01</p>
               <p className="question">{question}</p>
             </div>
 
-            <label className="field" style={{ marginTop: 16 }}>Your answer
-              <textarea value={answer} onChange={(e) => { setAnswer(e.target.value); setSubmitted(false); }} placeholder="Structure your answer: context, investigation steps, tools/signals, decision criteria, prevention, and tradeoffs..." />
+            <label className="field" style={{ marginTop: 0 }}>
+              <span>Your answer</span>
+              <textarea
+                value={answer}
+                onChange={(e) => { setAnswer(e.target.value); setSubmitted(false); }}
+                placeholder="Structure your answer: context, investigation steps, tools/signals, decision criteria, prevention, and tradeoffs…"
+              />
             </label>
 
-            <div className="hero-actions">
-              <button className="btn btn-primary" onClick={() => setSubmitted(true)} disabled={answer.trim().length < 20}>Score answer</button>
+            <div style={{ display: "flex", gap: 10, marginTop: 16, flexWrap: "wrap", alignItems: "center" }}>
+              <button
+                className="btn btn-primary"
+                onClick={() => setSubmitted(true)}
+                disabled={answer.trim().length < 20}
+              >
+                Score answer
+              </button>
               <button className="btn" onClick={() => { setAnswer(""); setSubmitted(false); }}>Reset</button>
             </div>
 
             {submitted && (
-              <div className="result">
-                <h3>Overall score: {score.overall}%</h3>
+              <div className="result" style={{ marginTop: 20 }}>
+                <h3 style={{ margin: "0 0 14px", fontSize: "1rem" }}>
+                  Overall score: <strong style={{ color: "var(--accent)" }}>{score.overall}%</strong>
+                </h3>
                 <div className="score-grid">
-                  <div className="score"><span>Depth</span><strong>{score.depth}%</strong></div>
-                  <div className="score"><span>Clarity</span><strong>{score.clarity}%</strong></div>
-                  <div className="score"><span>Coverage</span><strong>{score.coverage}%</strong></div>
-                  <div className="score"><span>Seniority signal</span><strong>{score.seniority}%</strong></div>
+                  <div className="score-box"><span>Depth</span><strong>{score.depth}%</strong></div>
+                  <div className="score-box"><span>Clarity</span><strong>{score.clarity}%</strong></div>
+                  <div className="score-box"><span>Coverage</span><strong>{score.coverage}%</strong></div>
+                  <div className="score-box"><span>Seniority signal</span><strong>{score.seniority}%</strong></div>
                 </div>
-                <p style={{ color: "var(--muted)" }}>
-                  Coaching tip: strengthen your answer by naming concrete telemetry, ownership, rollback criteria, prevention controls, and the tradeoff between speed and release confidence.
+                <p style={{ color: "var(--muted)", fontSize: ".875rem", marginTop: 14, marginBottom: 0 }}>
+                  Coaching tip: strengthen your answer by naming concrete telemetry, ownership, rollback criteria,
+                  prevention controls, and the tradeoff between speed and release confidence.
                 </p>
               </div>
             )}

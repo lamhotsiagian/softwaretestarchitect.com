@@ -1,10 +1,37 @@
 import { blogPosts } from "../data";
+import { absoluteUrl, jsonLd, pageMetadata } from "../seo";
 
-export const metadata = { title: "Blog | Software Test Architect" };
+export const metadata = pageMetadata({
+  title: "QA Interview Prep Blog",
+  description:
+    "Practical QA interview tips, SDET preparation guides, Playwright framework advice, API testing interview strategy, and AI-driven testing articles.",
+  path: "/blog",
+  keywords: [
+    "QA interview blog",
+    "SDET interview tips",
+    "Playwright framework interview",
+    "API testing interview guide",
+    "AI testing for QA",
+  ],
+});
+
+const blogSchema = {
+  "@context": "https://schema.org",
+  "@type": "Blog",
+  name: "Software Test Architect Blog",
+  url: absoluteUrl("/blog"),
+  blogPost: blogPosts.map((post) => ({
+    "@type": "BlogPosting",
+    headline: post.title,
+    description: post.body,
+    url: absoluteUrl("/blog"),
+  })),
+};
 
 export default function BlogPage() {
   return (
-    <main>
+    <main id="main-content">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(blogSchema) }} />
       <section className="section">
         <div className="shell">
           <div className="section-head">

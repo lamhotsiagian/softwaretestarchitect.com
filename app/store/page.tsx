@@ -1,10 +1,47 @@
 import { products } from "../data";
+import { absoluteUrl, jsonLd, pageMetadata } from "../seo";
 
-export const metadata = { title: "Store | Software Test Architect" };
+export const metadata = pageMetadata({
+  title: "QA Interview Prep Store and Automation Toolkits",
+  description:
+    "Download QA interview vaults, Playwright project packs, API testing guides, AI-driven testing handbooks, and automation career toolkits.",
+  path: "/store",
+  keywords: [
+    "QA interview prep store",
+    "Playwright project pack",
+    "API testing guide",
+    "QA automation toolkit",
+    "SDET interview vault",
+  ],
+});
+
+const storeSchema = {
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  name: "QA interview prep and automation toolkits",
+  url: absoluteUrl("/store"),
+  itemListElement: products.map((product, index) => ({
+    "@type": "ListItem",
+    position: index + 1,
+    item: {
+      "@type": "Product",
+      name: product.title,
+      description: `${product.subtitle}. ${product.bullets.join(", ")}`,
+      url: absoluteUrl("/store"),
+      offers: {
+        "@type": "Offer",
+        price: product.price.replace("$", ""),
+        priceCurrency: "USD",
+        availability: "https://schema.org/InStock",
+      },
+    },
+  })),
+};
 
 export default function StorePage() {
   return (
-    <main>
+    <main id="main-content">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(storeSchema) }} />
       <section className="section">
         <div className="shell">
           <div className="section-head">

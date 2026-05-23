@@ -1,10 +1,56 @@
 import { pricing, faqs } from "../data";
+import { absoluteUrl, jsonLd, pageMetadata, siteName } from "../seo";
 
-export const metadata = { title: "Pricing | Software Test Architect" };
+export const metadata = pageMetadata({
+  title: "Pricing for QA Interview Prep",
+  description:
+    "Compare Software Test Architect pricing for free QA mock interview practice, monthly SDET prep plans, and a 30-day interview sprint pass.",
+  path: "/pricing",
+  keywords: [
+    "QA interview prep pricing",
+    "SDET mock interview pricing",
+    "software testing interview practice plan",
+    "QA interview practice subscription",
+  ],
+});
+
+const pricingSchema = {
+  "@context": "https://schema.org",
+  "@type": "Product",
+  name: siteName,
+  description: "QA and SDET interview preparation plans with mock interviews and scoring feedback.",
+  brand: {
+    "@type": "Brand",
+    name: siteName,
+  },
+  offers: pricing.map((plan) => ({
+    "@type": "Offer",
+    name: plan.tier,
+    price: plan.price.replace("$", ""),
+    priceCurrency: "USD",
+    url: absoluteUrl("/pricing"),
+    availability: "https://schema.org/InStock",
+    description: `${plan.label}: ${plan.features.join(", ")}`,
+  })),
+};
+
+const pricingFaqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: faqs.slice(0, 4).map((item) => ({
+    "@type": "Question",
+    name: item.q,
+    acceptedAnswer: {
+      "@type": "Answer",
+      text: item.a,
+    },
+  })),
+};
 
 export default function PricingPage() {
   return (
-    <main>
+    <main id="main-content">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd([pricingSchema, pricingFaqSchema]) }} />
       <section className="section">
         <div className="shell">
           <div className="section-head">

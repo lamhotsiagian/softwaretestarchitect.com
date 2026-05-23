@@ -1,6 +1,20 @@
 import { questionTopics } from "../data";
+import { absoluteUrl, jsonLd, pageMetadata } from "../seo";
 
-export const metadata = { title: "QA Interview Questions by Tool | Software Test Architect" };
+export const metadata = pageMetadata({
+  title: "QA Interview Questions by Tool and Technology",
+  description:
+    "Browse QA interview questions for Selenium, Playwright, Cypress, Appium, API testing, performance testing, CI/CD, and software testing topics.",
+  path: "/interview-questions",
+  keywords: [
+    "QA interview questions",
+    "SDET interview questions",
+    "Selenium interview questions",
+    "Playwright interview questions",
+    "API testing interview questions",
+    "software testing interview questions",
+  ],
+});
 
 const groups = [
   ["Automation Frameworks", ["Selenium", "Playwright", "Cypress", "Appium", "Cucumber BDD", "TestNG"]],
@@ -11,9 +25,24 @@ const groups = [
   ["Specialized Testing", ["Accessibility Testing", "Security Testing", "Mobile Testing", "Database Testing", "Visual Regression", "Shift-Left Testing", "AI and ML Testing"]],
 ] as const;
 
+const questionsSchema = {
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  name: "QA interview questions by tool and technology",
+  url: absoluteUrl("/interview-questions"),
+  numberOfItems: questionTopics.length,
+  itemListElement: questionTopics.map((topic, index) => ({
+    "@type": "ListItem",
+    position: index + 1,
+    name: `${topic} interview questions`,
+    url: absoluteUrl("/interview-questions"),
+  })),
+};
+
 export default function InterviewQuestionsPage() {
   return (
-    <main>
+    <main id="main-content">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(questionsSchema) }} />
       <section className="section">
         <div className="shell">
           <div className="section-head">
