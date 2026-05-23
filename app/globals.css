@@ -357,11 +357,231 @@ select, textarea, input {
 textarea { min-height: 170px; resize: vertical; }
 .result { margin-top: 18px; padding: 18px; border-radius: 18px; background: rgba(103,246,177,.08); border: 1px solid rgba(103,246,177,.24); }
 
+/* ─── Role-Prep Page ──────────────────────────────────────────────────────── */
+
+.role-prep-hero {
+  padding: 72px 0 48px;
+  text-align: center;
+}
+.role-prep-hero h1 {
+  font-size: clamp(2.4rem, 5vw, 5rem);
+  line-height: .92;
+  letter-spacing: -0.07em;
+  margin: 16px 0 18px;
+}
+.role-prep-hero p {
+  color: var(--muted);
+  font-size: clamp(1rem, 2vw, 1.2rem);
+  max-width: 640px;
+  margin: 0 auto 32px;
+}
+
+/* Role selector tabs */
+.role-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+  margin-bottom: 48px;
+}
+.role-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: rgba(255,255,255,.045);
+  color: var(--muted);
+  font-size: .9rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: border-color .18s, background .18s, color .18s, box-shadow .18s;
+  white-space: nowrap;
+}
+.role-tab:hover {
+  color: var(--text);
+  border-color: rgba(255,255,255,.28);
+  background: rgba(255,255,255,.07);
+}
+.role-tab.active {
+  color: #04120b;
+  border-color: transparent;
+  background: linear-gradient(135deg, var(--role-color, var(--accent)), var(--accent-2));
+  box-shadow: 0 8px 28px rgba(103,246,177,.22);
+}
+.role-tab .tab-icon { font-size: 1rem; }
+
+/* Role header */
+.role-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 28px 32px;
+  border-radius: 28px 28px 0 0;
+  border: 1px solid var(--border);
+  border-bottom: none;
+  background: linear-gradient(135deg, rgba(255,255,255,.07), rgba(255,255,255,.025));
+  position: relative;
+  overflow: hidden;
+}
+.role-header::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(circle at 0% 50%, var(--role-color-faint, rgba(103,246,177,.12)), transparent 60%);
+  pointer-events: none;
+}
+.role-icon-lg {
+  width: 56px;
+  height: 56px;
+  border-radius: 18px;
+  display: grid;
+  place-items: center;
+  font-size: 1.7rem;
+  background: rgba(255,255,255,.08);
+  border: 1px solid rgba(255,255,255,.12);
+  flex-shrink: 0;
+}
+.role-header h2 {
+  margin: 0 0 4px;
+  font-size: 1.7rem;
+  letter-spacing: -0.04em;
+}
+.role-header p { margin: 0; color: var(--muted); font-size: .95rem; }
+.q-count {
+  margin-left: auto;
+  flex-shrink: 0;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  color: var(--accent);
+  font-family: ui-monospace, monospace;
+  font-size: .76rem;
+  font-weight: 800;
+  letter-spacing: .08em;
+  background: rgba(103,246,177,.07);
+}
+
+/* Q&A accordion list */
+.qa-list {
+  border: 1px solid var(--border);
+  border-top: none;
+  border-radius: 0 0 28px 28px;
+  overflow: hidden;
+}
+.qa-item {
+  border-bottom: 1px solid rgba(255,255,255,.07);
+}
+.qa-item:last-child { border-bottom: none; }
+
+.qa-question {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 20px 28px;
+  cursor: pointer;
+  width: 100%;
+  background: transparent;
+  border: none;
+  color: var(--text);
+  text-align: left;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.35;
+  transition: background .15s;
+}
+.qa-question:hover { background: rgba(255,255,255,.035); }
+.qa-question.open { background: rgba(255,255,255,.05); }
+.qa-num {
+  flex-shrink: 0;
+  width: 26px;
+  height: 26px;
+  border-radius: 9px;
+  display: grid;
+  place-items: center;
+  background: rgba(255,255,255,.07);
+  border: 1px solid rgba(255,255,255,.1);
+  font-family: ui-monospace, monospace;
+  font-size: .72rem;
+  font-weight: 800;
+  color: var(--accent);
+  margin-top: 1px;
+}
+.qa-chevron {
+  margin-left: auto;
+  flex-shrink: 0;
+  color: var(--muted-2);
+  transition: transform .22s ease;
+  font-size: .75rem;
+}
+.qa-question.open .qa-chevron { transform: rotate(180deg); }
+
+.qa-answer {
+  padding: 0 28px 22px calc(28px + 26px + 14px);
+  color: var(--muted);
+  line-height: 1.65;
+  font-size: .97rem;
+  display: none;
+}
+.qa-answer.open { display: block; }
+.qa-answer strong { color: var(--text); }
+
+/* Role grid overview (all-roles view) */
+.roles-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  margin-bottom: 56px;
+}
+.role-overview-card {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 22px;
+  background: linear-gradient(160deg, rgba(255,255,255,.065), rgba(255,255,255,.02));
+  cursor: pointer;
+  transition: border-color .18s, transform .18s, box-shadow .18s;
+  text-align: left;
+  color: var(--text);
+  position: relative;
+  overflow: hidden;
+}
+.role-overview-card::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: var(--role-color, var(--accent));
+  border-radius: 3px 3px 0 0;
+}
+.role-overview-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(255,255,255,.25);
+  box-shadow: 0 18px 48px rgba(0,0,0,.3);
+}
+.role-overview-card .card-icon { font-size: 1.8rem; margin-bottom: 10px; display: block; }
+.role-overview-card h3 { margin: 0 0 6px; font-size: 1.05rem; letter-spacing: -0.02em; }
+.role-overview-card p { margin: 0; color: var(--muted); font-size: .82rem; line-height: 1.4; }
+.role-overview-card .card-count {
+  display: inline-flex;
+  margin-top: 12px;
+  padding: 4px 10px;
+  border-radius: 99px;
+  background: rgba(255,255,255,.07);
+  border: 1px solid rgba(255,255,255,.1);
+  color: var(--muted);
+  font-family: ui-monospace, monospace;
+  font-size: .72rem;
+  font-weight: 800;
+}
+
 @media (max-width: 920px) {
   .hero-grid, .founder, .cta, .footer-grid { grid-template-columns: 1fr; }
   .grid-3, .grid-4, .grid-2 { grid-template-columns: 1fr 1fr; }
   .nav-links { display: none; }
   .blog-item { grid-template-columns: 1fr; }
+  .roles-grid { grid-template-columns: repeat(2, 1fr); }
 }
 @media (max-width: 640px) {
   .hero { padding-top: 52px; }
@@ -370,4 +590,10 @@ textarea { min-height: 170px; resize: vertical; }
   .compare-row > div + div { border-left: 0; }
   .nav-actions .btn:not(.btn-primary) { display: none; }
   .cta { padding: 28px; }
+  .roles-grid { grid-template-columns: 1fr 1fr; }
+  .role-header { padding: 20px; flex-wrap: wrap; }
+  .q-count { margin-left: 0; }
+  .qa-question { padding: 16px 18px; }
+  .qa-answer { padding: 0 18px 18px 18px; }
+  .role-tab { padding: 8px 12px; font-size: .82rem; }
 }

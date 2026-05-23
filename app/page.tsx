@@ -151,6 +151,42 @@ function Founder() {
   );
 }
 
+function RoleQABanner() {
+  const roles = [
+    { icon: "🔍", title: "Manual QA" },
+    { icon: "⚙️", title: "SDET" },
+    { icon: "🎭", title: "Playwright" },
+    { icon: "🔌", title: "API Tester" },
+    { icon: "🧭", title: "QA Lead" },
+    { icon: "🌐", title: "Selenium" },
+    { icon: "🤖", title: "Android" },
+    { icon: "🍎", title: "iOS" },
+  ];
+  return (
+    <section className="section">
+      <div className="shell">
+        <div className="section-head">
+          <span className="eyebrow">ROLE.PREP / 8 SPECIALIST TRACKS</span>
+          <h2>Top 10 Q&amp;As for every QA and SDET role.</h2>
+          <p>Study the exact questions hiring panels ask — with expert-level answers tailored to your specialty. Manual QA, SDET, Playwright, API, Selenium, Android, iOS, and QA leadership.</p>
+        </div>
+        <div className="grid-4" style={{ marginBottom: 28 }}>
+          {roles.map((role) => (
+            <a key={role.title} href="/role-prep" className="card" style={{ textAlign: "center", padding: "22px 16px", textDecoration: "none", display: "flex", flexDirection: "column", alignItems: "center", gap: 10 }}>
+              <span style={{ fontSize: "1.9rem" }}>{role.icon}</span>
+              <span style={{ fontWeight: 800, fontSize: "1rem", letterSpacing: "-0.02em" }}>{role.title}</span>
+              <span className="feature-tag">10 Q&amp;As</span>
+            </a>
+          ))}
+        </div>
+        <div style={{ textAlign: "center" }}>
+          <a className="btn btn-primary" href="/role-prep">Browse all role Q&amp;As →</a>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 function CareerSuite() {
   return (
     <section className="section">
@@ -282,7 +318,7 @@ function Footer() {
           <a className="logo" href="/"><span className="logo-mark">STA</span><span>softwaretestarchitect.com</span></a>
           <p>Software Test Engineer Community · Interview Preparation · Design · Automation · Quality · AI Driven Test.</p>
         </div>
-        <div><h4>Interview Prep</h4><a href="/mock">QA Mock Interview</a><a href="/interview-questions">Question Bank</a><a href="/pricing">Pricing</a></div>
+        <div><h4>Interview Prep</h4><a href="/mock">QA Mock Interview</a><a href="/role-prep">Role Q&amp;A</a><a href="/interview-questions">Question Bank</a><a href="/pricing">Pricing</a></div>
         <div><h4>Resources</h4><a href="/store">Store</a><a href="/blog">Blog</a><a href="/#how">How it works</a></div>
         <div><h4>Legal</h4><a href="#">Privacy Policy</a><a href="#">Terms of Service</a><a href="#">Contact</a></div>
       </div>
@@ -298,6 +334,7 @@ export default function HomePage() {
       <HowItWorks />
       <Comparison />
       <Coverage />
+      <RoleQABanner />
       <Founder />
       <CareerSuite />
       <Pricing />

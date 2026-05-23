@@ -27,8 +27,9 @@ function Header() {
         <nav className="nav-links" aria-label="Main navigation">
           <a href="/#how">How it works</a>
           <a href="/mock">Mock Interview</a>
-          <a href="/store">Store</a>
+          <a href="/role-prep">Role Q&amp;A</a>
           <a href="/interview-questions">Questions</a>
+          <a href="/store">Store</a>
           <a href="/blog">Blog</a>
           <a href="/pricing">Pricing</a>
         </nav>
