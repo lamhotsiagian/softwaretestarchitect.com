@@ -11,7 +11,7 @@ import {
   rolePrep,
   steps,
 } from "./data";
-import { absoluteUrl, donationUrl, jsonLd, linkedinUrl, siteName } from "./seo";
+import { absoluteUrl, donationUrl, githubRepoUrl, jsonLd, linkedinUrl, siteName } from "./seo";
 
 const homePageSchema = {
   "@context": "https://schema.org",
@@ -615,7 +615,7 @@ function Footer() {
             <h4>Contact</h4>
             <a href="https://www.linkedin.com/in/lamhotsiagian/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
             <a href="mailto:lamhotsiagian2025@gmail.com">lamhotsiagian2025@gmail.com</a>
-            <a href="https://github.com/Test-Architect/" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a href={githubRepoUrl} target="_blank" rel="noopener noreferrer">GitHub</a>
             <a href={donationUrl} target="_blank" rel="noopener noreferrer">Donate</a>
             <a href="/about">About &amp; Contribute</a>
           </div>

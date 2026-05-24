@@ -14,6 +14,9 @@ export const metadata = pageMetadata({
     "testing foundation lesson",
     "Selenium interview questions",
     "Playwright interview questions",
+    "Playwright automation framework",
+    "Playwright framework case study",
+    "robust automation framework design",
     "API testing interview questions",
     "REST Assured interview questions",
     "Appium interview questions",
@@ -30,9 +33,9 @@ const lessonFiles = [
   {
     slug: "testing-foundation-outline",
     file: "testing-foundation-content-outline.md",
-    title: "Testing Foundation",
-    eyebrow: "ISTQB CTFL / 41 CHECKPOINTS",
-    description: "Foundation testing outline based on ISTQB CTFL v4.0.1: fundamentals, SDLC testing, static testing, test design, test management, and tools.",
+    title: "Testing Foundations",
+    eyebrow: "MANUAL QA / 150 Q&A",
+    description: "Testing principles, STLC, black-box and white-box techniques, static testing, test planning, defect management, non-functional testing, and senior QA strategy design.",
   },
   {
     slug: "selenium-interview-questions",
@@ -47,6 +50,13 @@ const lessonFiles = [
     title: "Playwright Framework Design",
     eyebrow: "PLAYWRIGHT / 120 Q&A",
     description: "Modern Playwright concepts, locators, fixtures, browser contexts, tracing, network mocking, CI, and senior framework design.",
+  },
+  {
+    slug: "playwright-robust-automation-framework-case-study",
+    file: "playwright-robust-automation-framework-case-study.md",
+    title: "Playwright Robust Framework Case Study",
+    eyebrow: "PLAYWRIGHT ARCHITECTURE / 48 CHECKPOINTS",
+    description: "A senior Test Automation Architect case study for designing a robust Playwright framework with fixtures, data strategy, locators, CI/CD, reporting, flake control, and quality gates.",
   },
   {
     slug: "api-testing-rest-assured",
@@ -75,6 +85,13 @@ const lessonFiles = [
     title: "CI/CD Pipeline Testing",
     eyebrow: "CI/CD / 150 Q&A",
     description: "GitHub Actions, Jenkins, GitLab CI, Docker, test sharding, quality gates, flaky test management, observability, and senior CI/CD architecture design.",
+  },
+  {
+    slug: "cypress-framework-design",
+    file: "cypress-interview-questions-framework-design.md",
+    title: "Cypress Framework Design",
+    eyebrow: "CYPRESS / 150 Q&A",
+    description: "Cypress architecture, command chaining, cy.intercept(), cy.session(), component testing, CI/CD integration, debugging, and senior Cypress framework design.",
   },
 ] as const;
 

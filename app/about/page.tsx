@@ -1,4 +1,4 @@
-import { absoluteUrl, donationUrl, jsonLd, pageMetadata, siteName, siteUrl } from "../seo";
+import { absoluteUrl, donationUrl, githubRepoUrl, jsonLd, pageMetadata, siteName, siteUrl } from "../seo";
 
 export const metadata = pageMetadata({
   title: "About — Open Source QA Interview Prep",
@@ -153,8 +153,8 @@ export default function AboutPage() {
             <div className="about-prose wide">
               <p>
                 Software Test Architect is open source. The site source code, lesson content,
-                Q&amp;A data, glossary terms, and roadmap data are all publicly available on GitHub
-                under the <strong>Test-Architect</strong> organisation.
+                Q&amp;A data, glossary terms, and roadmap data are publicly available in the
+                <strong> softwaretestarchitect.com</strong> GitHub repository.
               </p>
               <p>
                 The project is built with <strong>Next.js 14</strong> (App Router, TypeScript),
@@ -173,7 +173,7 @@ export default function AboutPage() {
               <div style={{ marginTop: 24, display: "flex", gap: 12, flexWrap: "wrap" }}>
                 <a
                   className="btn btn-primary"
-                  href="https://github.com/Test-Architect"
+                  href={githubRepoUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                 >
@@ -181,7 +181,7 @@ export default function AboutPage() {
                 </a>
                 <a
                   className="btn btn-ghost"
-                  href="https://github.com/Test-Architect/softwaretestarchitect-app"
+                  href={githubRepoUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                 >
@@ -293,7 +293,7 @@ export default function AboutPage() {
                     lamhotsiagian2025@gmail.com
                   </a>
                   <a
-                    href="https://github.com/Test-Architect/"
+                    href={githubRepoUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="btn btn-small btn-ghost"
