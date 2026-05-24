@@ -82,9 +82,6 @@ A senior framework then adds:
 | 6 | API Testing, Network Mocking, and Interception | 16 |
 | 7 | Framework Design, CI/CD, Parallel Execution, and Interview Scenarios | 17 |
 |  | Total | 120 |
-
----
-
 ## Chapter 1 - Core Playwright Concepts
 
 #### Q001. What is Playwright, and why do teams use it?
@@ -238,9 +235,6 @@ Explain why this is strong: user-like selectors, no hard waits, visible outcome 
 Say migration should be risk-based, not hype-based. Playwright may reduce flakiness, improve debugging, simplify parallel execution, and modernize test architecture. But migration has costs: retraining, rewriting utilities, changing CI, rethinking page objects, and validating cross-browser parity.
 
 A strong answer proposes a pilot: choose 10–20 high-value flaky flows, build a Playwright reference framework, measure stability and runtime, then migrate incrementally while leaving stable Selenium tests alone until there is a business reason to replace them.
-
----
-
 ## Chapter 2 - Locators and Element Identification
 
 #### Q019. What are Playwright locators?
@@ -399,9 +393,6 @@ A strong candidate also mentions collaboration with frontend engineers. Testabil
 Common mistakes include using long CSS paths, relying heavily on `nth()`, hardcoding volatile text, forcing clicks, ignoring accessibility, and using `page.locator('button').click()` when multiple buttons exist.
 
 A strong candidate says the best locator is stable, readable, intentional, and aligned with the user-visible contract. Interviewers want to hear that you can prevent flaky tests through design, not just debug them after they fail.
-
----
-
 ## Chapter 3 - Playwright Test Runner, Assertions, and Fixtures
 
 #### Q037. What does Playwright Test provide?
@@ -578,9 +569,6 @@ A senior answer says tags should support CI strategy, ownership, and selective e
 Fixtures manage lifecycle and dependency injection. Page objects model page or component behavior. They solve different problems and can work together.
 
 A strong answer: “I use fixtures to provide initialized page objects, API clients, users, and test data. I use page objects to encapsulate behavior and locators. I avoid putting assertions everywhere in page objects unless the assertion represents a reusable business expectation.”
-
----
-
 ## Chapter 4 - Browser Contexts, Isolation, Authentication, and State
 
 #### Q055. What is a browser context?
@@ -762,9 +750,6 @@ A senior answer includes backend consideration: if logout invalidates server-sid
 Common mistakes include sharing contexts across unrelated tests, storing auth files in source control, using one admin account for everything, failing to clean backend data, and confusing page isolation with full test isolation.
 
 A strong candidate says context isolation is necessary but not sufficient. Reliable suites also need deterministic data, environment control, and clear ownership of test accounts.
-
----
-
 ## Chapter 5 - Auto-Waiting, Synchronization, Debugging, and Trace Viewer
 
 #### Q072. What is Playwright auto-waiting?
@@ -891,9 +876,6 @@ A senior answer says do not use arbitrary sleeps to wait for animations. For vis
 Common mistakes include fixed waits, waiting after the action instead of before event-producing actions, not asserting final state, relying on network idle for SPAs, and using direct DOM reads before the UI stabilizes.
 
 A strong candidate says synchronization should express intent. Wait for what the user or business requirement actually needs: visible confirmation, URL change, API completion, download event, popup event, or persisted state.
-
----
-
 ## Chapter 6 - API Testing, Network Mocking, and Interception
 
 #### Q088. What is `APIRequestContext`?
@@ -1030,9 +1012,6 @@ A senior candidate says leaked mocks can create false positives and confusing fa
 Say: “I design the framework so API clients handle setup, cleanup, and backend assertions; UI flows validate user-critical journeys; network mocking covers hard-to-reproduce edge cases; and contract tests protect service compatibility. This keeps Playwright fast and reliable while preserving end-to-end confidence.”
 
 That answer shows balanced test architecture instead of treating Playwright only as a browser-clicking tool.
-
----
-
 ## Chapter 7 - Framework Design, CI/CD, Parallel Execution, and Interview Scenarios
 
 #### Q104. How would you design a Playwright framework from scratch?
@@ -1178,9 +1157,6 @@ A strong answer should cover scope, layers, architecture, execution, and governa
 ↳ Governance: locator standards, code review, ownership, reporting, quarantine policy, metrics.
 
 The strongest candidates also discuss tradeoffs: browser matrix cost, mock versus real API coverage, visual test maintenance, environment instability, and migration strategy from legacy frameworks.
-
----
-
 ## Use It
 
 Use this lesson as a mock interview map:

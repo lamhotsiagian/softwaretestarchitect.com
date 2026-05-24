@@ -55,14 +55,14 @@ export default function InterviewQuestionsPage() {
               <article className="card" key={title}>
                 <h3>{title}</h3>
                 <div className="chips">
-                  {topics.map((topic) => <a className="chip" href="/mock" key={topic}>{topic}</a>)}
+                  {topics.map((topic) => <a className="chip" href="/role-prep" key={topic}>{topic}</a>)}
                 </div>
               </article>
             ))}
           </div>
           <div className="cta">
             <div><h2>Ready to practice?</h2><p>Pick a topic and run a realistic mock interview with scoring and coaching feedback.</p></div>
-            <a className="btn btn-primary" href="/mock">Start free mock interview</a>
+            <a className="btn btn-primary" href="/role-prep">Start free mock interview</a>
           </div>
           <p className="trial-note" style={{ marginTop: 24 }}>Indexed topics: {questionTopics.length}</p>
         </div>

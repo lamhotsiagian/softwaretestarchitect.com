@@ -157,9 +157,6 @@ appium-mobile-framework/
 | 10 | Appium Framework Design with Java, TestNG, Maven, and Page Object Model | 15 |
 | 11 | Cloud Device Farms, CI/CD, Parallel Execution, and Reporting | 13 |
 | 12 | Senior-Level Appium Interview Scenarios and System Design | 10 |
-
----
-
 ## Chapter 1 - Core Appium Concepts
 
 #### Q001. What is Appium, and where does it fit in mobile automation?
@@ -1748,9 +1745,6 @@ For a final-round answer, structure the response as requirements, architecture, 
 ↳ **Failure mode:** A strong close explains how success will be measured after implementation.  
 
 A strong candidate should connect the answer to real device behavior, framework maintainability, and diagnosable CI failures.
-
----
-
 ## Use It
 
 Use this guide as a mock interview loop.

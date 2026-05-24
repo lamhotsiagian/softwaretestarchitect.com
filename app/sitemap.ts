@@ -7,7 +7,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/", priority: 1, changeFrequency: "weekly" as const },
     ...primaryNav.map((item) => ({
       path: item.path,
-      priority: item.path === "/mock" || item.path === "/role-prep" ? 0.9 : 0.75,
+      priority: item.path === "/role-prep" || item.path === "/lesson" ? 0.9 : 0.75,
       changeFrequency: "weekly" as const,
     })),
   ];

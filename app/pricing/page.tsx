@@ -1,37 +1,33 @@
 import { pricing, faqs } from "../data";
-import { absoluteUrl, jsonLd, pageMetadata, siteName } from "../seo";
+import { absoluteUrl, donationUrl, jsonLd, pageMetadata, siteName } from "../seo";
 
 export const metadata = pageMetadata({
-  title: "Pricing for QA Interview Prep",
+  title: "Free QA Interview Prep",
   description:
-    "Compare Software Test Architect pricing for free QA mock interview practice, monthly SDET prep plans, and a 30-day interview sprint pass.",
+    "Software Test Architect is free QA and SDET interview prep. Use the lessons and mock practice for free, with optional donations to support the project.",
   path: "/pricing",
   keywords: [
-    "QA interview prep pricing",
-    "SDET mock interview pricing",
-    "software testing interview practice plan",
-    "QA interview practice subscription",
+    "free QA interview prep",
+    "free SDET mock interview",
+    "software testing interview practice",
+    "QA automation lessons",
   ],
 });
 
 const pricingSchema = {
   "@context": "https://schema.org",
-  "@type": "Product",
+  "@type": "WebPage",
   name: siteName,
-  description: "QA and SDET interview preparation plans with mock interviews and scoring feedback.",
-  brand: {
-    "@type": "Brand",
-    name: siteName,
+  url: absoluteUrl("/pricing"),
+  description: "Software Test Architect is free to use. Donations are optional and support new lessons and maintenance.",
+  potentialAction: {
+    "@type": "DonateAction",
+    target: donationUrl,
+    recipient: {
+      "@type": "Organization",
+      name: siteName,
+    },
   },
-  offers: pricing.map((plan) => ({
-    "@type": "Offer",
-    name: plan.tier,
-    price: plan.price.replace("$", ""),
-    priceCurrency: "USD",
-    url: absoluteUrl("/pricing"),
-    availability: "https://schema.org/InStock",
-    description: `${plan.label}: ${plan.features.join(", ")}`,
-  })),
 };
 
 const pricingFaqSchema = {
@@ -54,9 +50,9 @@ export default function PricingPage() {
       <section className="section">
         <div className="shell">
           <div className="section-head">
-            <span className="eyebrow">PRICING / NO FINE PRINT</span>
-            <h2>Simple pricing for serious QA interview prep.</h2>
-            <p>Free starter access, monthly plans, and a 30-day sprint option for candidates with interviews coming up soon.</p>
+            <span className="eyebrow">FREE ACCESS / OPTIONAL DONATION</span>
+            <h2>Software Test Architect is completely free.</h2>
+            <p>Use the lessons, role prep, and mock interview practice without paying. Donations are optional and help support more free resources.</p>
           </div>
           <div className="grid-4 pricing">
             {pricing.map((plan) => (
@@ -65,13 +61,15 @@ export default function PricingPage() {
                 <h3>{plan.tier}</h3>
                 <div className="price">{plan.price} <small>{plan.period}</small></div>
                 <ul>{plan.features.map((feature) => <li key={feature}>{feature}</li>)}</ul>
-                <div style={{ marginTop: 22 }}><a className={plan.featured ? "btn btn-primary" : "btn"} href="/mock">{plan.cta}</a></div>
+                <div style={{ marginTop: 22 }}>
+                  <a className={plan.featured ? "btn btn-primary" : "btn"} href={plan.price === "Donate" ? donationUrl : "/role-prep"} target={plan.price === "Donate" ? "_blank" : undefined} rel={plan.price === "Donate" ? "noopener noreferrer" : undefined}>{plan.cta}</a>
+                </div>
               </article>
             ))}
           </div>
           <div className="section-head" style={{ marginTop: 56 }}>
             <span className="eyebrow">FAQ.LOG</span>
-            <h2>Pricing FAQ.</h2>
+            <h2>Free access FAQ.</h2>
           </div>
           <div className="faq">
             {faqs.slice(0, 4).map((item) => <details key={item.q}><summary>{item.q}</summary><p>{item.a}</p></details>)}

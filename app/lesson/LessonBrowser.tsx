@@ -98,6 +98,11 @@ function renderMarkdown(markdown: string) {
       continue;
     }
 
+    if (/^-{3,}$/.test(trimmed)) {
+      i += 1;
+      continue;
+    }
+
     const codeStart = trimmed.match(/^```(\w*)/);
     if (codeStart) {
       const code: string[] = [];

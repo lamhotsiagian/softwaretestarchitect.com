@@ -3,11 +3,17 @@ import type { Metadata } from "next";
 export const siteUrl = "https://softwaretestarchitect.com";
 export const siteName = "Software Test Architect";
 export const siteDescription =
-  "QA and SDET interview prep with role-based question banks, realistic mock interviews, automation toolkits, and test architecture career resources.";
+  "Free QA and SDET interview prep with role-based question banks, automation lessons, mock practice, and test architecture career resources.";
+export const donationUrl = "https://buymeacoffee.com/lamhot";
+export const linkedinUrl = "https://www.linkedin.com/company/software-test-architect/";
 
 export const primaryNav = [
+  { name: "Roadmap", path: "/roadmap" },
+  { name: "Catalog", path: "/catalog" },
   { name: "Lesson", path: "/lesson" },
   { name: "Role-Based Q&A", path: "/role-prep" },
+  { name: "Glossary", path: "/glossary" },
+  { name: "About", path: "/about" },
 ];
 
 export function absoluteUrl(path = "/") {

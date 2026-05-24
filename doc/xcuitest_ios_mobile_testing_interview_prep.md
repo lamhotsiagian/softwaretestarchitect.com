@@ -156,9 +156,6 @@ extension XCTestCase {
 | 9 | CI/CD, xcodebuild, fastlane, Parallel Testing, Reporting, and Device Clouds | 15 |
 | 10 | Senior-Level XCUITest Interview Scenarios and System Design | 15 |
 | Total |  | 150 |
-
----
-
 ## Chapter 1 - Core XCUITest and iOS Testing Concepts
 
 #### Q001. What is XCUITest?
@@ -220,9 +217,6 @@ XCUITest is an automated way to run important iPhone or iPad workflows the same 
 #### Q015. What are common beginner mistakes with XCUITest?
 
 Common mistakes include using labels instead of stable accessibility identifiers, relying on sleeps, testing too many low-value cases through the UI, using live data without reset, ignoring simulator/device differences, failing to capture diagnostics, and building massive test methods instead of reusable screens and flows. A strong candidate says reliability is an engineering design problem, not just a scripting problem.
-
----
-
 ## Chapter 2 - XCTest, XCUITest Architecture, and Test Lifecycle
 
 #### Q016. What is `XCTestCase`?
@@ -284,9 +278,6 @@ Launch environment variables are key-value strings passed into the app process a
 #### Q030. How would you structure setup for multiple UI tests?
 
 Use a `BaseUITest` class or composition-based helper that configures the app, launch mode, mock state, and failure diagnostics consistently. Keep test-specific setup close to the test, but centralize common operations like app launch, screenshot capture, keychain reset, and mock server setup. Avoid a base class that becomes a hidden dumping ground for unrelated behavior.
-
----
-
 ## Chapter 3 - Xcode Setup, Schemes, Test Plans, Simulators, and Real Devices
 
 #### Q031. What is an Xcode scheme?
@@ -358,9 +349,6 @@ This is useful for debugging and CI sharding.
 #### Q045. How do you handle Xcode version differences in CI?
 
 Pin the Xcode version in CI, document the supported version, and avoid silently upgrading build machines. Xcode changes can affect simulators, Swift compiler behavior, test runner behavior, result bundles, and device runtimes. A mature team validates new Xcode versions in a separate pipeline before switching production CI.
-
----
-
 ## Chapter 4 - Locators, Accessibility Identifiers, and Element Query Strategy
 
 #### Q046. What is an accessibility identifier?
@@ -440,9 +428,6 @@ Make queries more specific by scoping them to a parent container, using identifi
 #### Q060. How do you make SwiftUI views testable with XCUITest?
 
 Set `.accessibilityIdentifier()` on important SwiftUI controls and containers. Avoid relying only on visible labels. For reusable components, define identifier conventions. In interviews, mention that SwiftUI hierarchy can be different from UIKit, so stable identifiers and screen-level contracts are essential for maintainable tests.
-
----
-
 ## Chapter 5 - User Interactions, Gestures, Alerts, Permissions, and System Dialogs
 
 #### Q061. How do you tap an element in XCUITest?
@@ -547,9 +532,6 @@ Set `XCUIDevice.shared.orientation`, perform assertions, and reset orientation a
 #### Q075. How do you test push notifications?
 
 Push notification testing is difficult in pure XCUITest because it involves APNs, device state, permissions, and background delivery. Options include using local notification test hooks, backend-triggered notifications on real devices, device cloud support, or separating notification payload validation into API tests. UI tests should focus on high-value notification entry flows, not every push permutation.
-
----
-
 ## Chapter 6 - Waits, Synchronization, Flaky Tests, Debugging, and Diagnostics
 
 #### Q076. Why are fixed sleeps bad in XCUITest?
@@ -631,9 +613,6 @@ Reset app state, clear authentication, control test data, avoid shared mutable a
 #### Q090. How do you decide timeout values?
 
 Timeouts should reflect expected app behavior and environment constraints. Use shorter timeouts for local UI changes and longer timeouts for backend-dependent flows. Avoid one global timeout for everything. Track slow points and optimize app/test design instead of increasing timeouts indefinitely.
-
----
-
 ## Chapter 7 - Page Object Model, Screen Object Model, and iOS Test Framework Design
 
 #### Q091. What is the Page Object Model?
@@ -713,9 +692,6 @@ Use test plans, naming conventions, separate targets, or CI filters to separate 
 #### Q105. What makes an XCUITest framework scalable?
 
 Scalability comes from stable identifiers, test isolation, controlled data, mocks, screen objects, reusable flows, CI sharding, result bundle management, flake tracking, and ownership. The framework should support adding tests without increasing maintenance cost linearly.
-
----
-
 ## Chapter 8 - Test Data, Launch Arguments, Launch Environment, Mocking, and Network Control
 
 #### Q106. Why is test data management important in XCUITest?
@@ -777,9 +753,6 @@ Configure content size category through test plan settings or app test hooks, th
 #### Q120. How do you keep mocks realistic?
 
 Base mocks on real API contracts, version them with schema changes, include error scenarios, and avoid impossible states unless intentionally testing resilience. Unrealistic mocks create false confidence. Mature teams combine mocked UI tests with contract tests and staging environment smoke tests.
-
----
-
 ## Chapter 9 - CI/CD, xcodebuild, fastlane, Parallel Testing, Reporting, and Device Clouds
 
 #### Q121. How do you integrate XCUITest into GitHub Actions?
@@ -841,9 +814,6 @@ Use CI secret stores, masked environment variables, restricted service accounts,
 #### Q135. How do you measure XCUITest suite health?
 
 Track pass rate, flake rate, retry rate, average duration, p95 duration, failures by category, top failing tests, quarantine count, and time to triage. Senior teams treat test automation as a product with observability, ownership, and continuous improvement.
-
----
-
 ## Chapter 10 - Senior-Level XCUITest Interview Scenarios and System Design
 
 #### Q136. How would you design a production-grade XCUITest automation framework for a large iOS application?
@@ -909,9 +879,6 @@ UI tests are slow because they launch the app, render UI, wait for asynchronous 
 #### Q150. What is the best final interview summary for XCUITest framework design?
 
 A strong XCUITest framework is not just Swift test code. It is a production feedback system. It needs stable accessibility identifiers, deterministic data, app testability hooks, Screen Objects, reusable flows, simulator and real-device strategy, CI execution, result bundles, screenshots, logs, crash diagnostics, flake management, and clear ownership. The goal is not maximum test count. The goal is fast, trusted, actionable release confidence.
-
----
-
 ## Use It
 
 Use this lesson as a mock interview loop:

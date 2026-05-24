@@ -59,7 +59,7 @@ export default function RolePrepPage() {
               ))}
             </div>
             <div style={{ marginTop: 16 }}>
-              <a className="btn btn-primary" href="/mock">Start free mock interview →</a>
+              <a className="btn btn-primary" href="/lesson">Start free mock interview →</a>
             </div>
           </div>
         </section>
@@ -100,7 +100,7 @@ export default function RolePrepPage() {
             </div>
 
             <div style={{ marginTop: 28, display: "flex", alignItems: "center", gap: 12, flexWrap: "wrap" }}>
-              <a className="btn btn-primary" href="/mock">Practice {activeRole.title} live →</a>
+              <a className="btn btn-primary" href="/lesson">Practice {activeRole.title} live →</a>
               <button className="btn" onClick={() => { setActiveRoleId(null); setOpenQA({}); }}>← All roles</button>
             </div>
 

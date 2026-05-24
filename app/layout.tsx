@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
-import { absoluteUrl, jsonLd, primaryNav, siteDescription, siteName, siteUrl } from "./seo";
+import { absoluteUrl, donationUrl, jsonLd, linkedinUrl, primaryNav, siteDescription, siteName, siteUrl } from "./seo";
 
 export const metadata: Metadata = {
   title: {
@@ -59,11 +59,11 @@ const organizationSchema = {
   "@type": "Organization",
   name: siteName,
   url: siteUrl,
-  sameAs: ["https://github.com/Test-Architect/"],
+  sameAs: ["https://github.com/Test-Architect/", linkedinUrl],
   founder: {
     "@type": "Person",
     name: "Lamhot Siagian",
-    jobTitle: "Senior SDET and Test Architect",
+    jobTitle: "AI Engineering, AI Evaluation, Test Architect, and PhD Candidate",
   },
 };
 
@@ -102,13 +102,18 @@ function Header() {
 
         <nav className="nav-links" aria-label="Main navigation">
           <a href="/#curriculum">Curriculum</a>
+          <a href="/roadmap">Roadmap</a>
+          <a href="/catalog">Catalog</a>
           <a href="/lesson">Lesson</a>
           <a href="/role-prep">Role Q&amp;A</a>
+          <a href="/glossary">Glossary</a>
+          <a href="/about">About</a>
+          <a href={linkedinUrl} aria-label="LinkedIn" target="_blank" rel="noopener noreferrer">LinkedIn</a>
           <a href="https://github.com/Test-Architect/" aria-label="GitHub" target="_blank" rel="noopener noreferrer">[GitHub]</a>
         </nav>
 
         <div className="nav-actions">
-          <a className="btn btn-small btn-primary" href="/mock">Start practising free</a>
+          <a className="btn btn-small btn-ghost" href={donationUrl} target="_blank" rel="noopener noreferrer">Donate</a>
         </div>
       </div>
     </header>

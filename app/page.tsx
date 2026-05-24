@@ -11,7 +11,7 @@ import {
   rolePrep,
   steps,
 } from "./data";
-import { absoluteUrl, jsonLd, siteName } from "./seo";
+import { absoluteUrl, donationUrl, jsonLd, linkedinUrl, siteName } from "./seo";
 
 const homePageSchema = {
   "@context": "https://schema.org",
@@ -35,8 +35,10 @@ const homePageSchema = {
     "@type": "ItemList",
     name: "Software Test Architect sitelinks",
     itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Role-Based Q&A", url: absoluteUrl("/role-prep") },
-      { "@type": "ListItem", position: 2, name: "QA Automation Lessons", url: absoluteUrl("/lesson") },
+      { "@type": "ListItem", position: 1, name: "QA Automation Roadmap", url: absoluteUrl("/roadmap") },
+      { "@type": "ListItem", position: 2, name: "QA Automation Catalog", url: absoluteUrl("/catalog") },
+      { "@type": "ListItem", position: 3, name: "Role-Based Q&A", url: absoluteUrl("/role-prep") },
+      { "@type": "ListItem", position: 4, name: "QA Automation Lessons", url: absoluteUrl("/lesson") },
     ],
   },
 };
@@ -57,6 +59,7 @@ const homeFaqSchema = {
 /* ─── Curriculum / tracks ───────────────────────────────────────────────── */
 function CurriculumSection() {
   const [openTracks, setOpenTracks] = useState<Record<string, boolean>>({});
+  const totalQuestions = rolePrep.reduce((s, r) => s + r.qas.length, 0);
 
   function toggle(id: string) {
     setOpenTracks((p) => ({ ...p, [id]: !p[id] }));
@@ -65,17 +68,18 @@ function CurriculumSection() {
   return (
     <section className="section" id="curriculum">
       <div className="shell">
-        <div className="section-label">CURRICULUM · 8 TRACKS · 80 QUESTIONS</div>
-        <h2>Interview prep by role. Every question ranked.</h2>
+        <div className="section-label">CURRICULUM · {rolePrep.length} TRACKS · {totalQuestions} QUESTIONS</div>
+        <h2>Interview prep by role. Foundational to senior-level.</h2>
         <p className="section-desc">
-          Tap a track to expand its question set. Each question ships with a
-          scored answer rubric calibrated to that role's hiring loop.
+          Select a track to expand its full question set — ordered from
+          foundational to senior-level within each role. Every question ships
+          with a rubric-scored answer calibrated to that role&apos;s hiring loop.
         </p>
 
         <div className="status-legend" style={{ marginTop: 20 }}>
-          <span className="status-dot"><span className="dot-circle done" />Complete</span>
-          <span className="status-dot"><span className="dot-circle wip" />In progress</span>
-          <span className="status-dot"><span className="dot-circle plan" />Planned</span>
+          <span className="status-dot"><span className="dot-circle plan" />Entry</span>
+          <span className="status-dot"><span className="dot-circle wip" />Mid</span>
+          <span className="status-dot"><span className="dot-circle done" />Senior</span>
         </div>
 
         <div className="curriculum">
@@ -88,7 +92,7 @@ function CurriculumSection() {
                   onClick={() => toggle(role.id)}
                   aria-expanded={isOpen}
                 >
-                  <span className="track-num">{String(idx).padStart(2, "0")}</span>
+                  <span className="track-num">{String(idx + 1).padStart(2, "0")}</span>
                   <span className="track-icon">{role.icon}</span>
                   <span className="track-name">{role.title}</span>
                   <span className="track-tagline">{role.tagline}</span>
@@ -103,7 +107,6 @@ function CurriculumSection() {
                         <th>#</th>
                         <th>Question</th>
                         <th>Level</th>
-                        <th>Status</th>
                       </tr>
                     </thead>
                     <tbody>
@@ -117,17 +120,15 @@ function CurriculumSection() {
                             <td>
                               <span className={`q-diff ${level}`}>{levelLabel}</span>
                             </td>
-                            <td>
-                              <span className="status-dot">
-                                <span className={`dot-circle ${qi < 5 ? "done" : qi < 8 ? "wip" : "plan"}`} />
-                                {qi < 5 ? "Ready" : qi < 8 ? "Scoring" : "Planned"}
-                              </span>
-                            </td>
                           </tr>
                         );
                       })}
                     </tbody>
                   </table>
+                  <div className="track-cta">
+                    <a className="btn btn-small btn-primary" href="/role-prep">Practice {role.title} →</a>
+                    <a className="btn btn-small btn-ghost" href="/lesson">Browse lessons →</a>
+                  </div>
                 </div>
               </div>
             );
@@ -135,7 +136,7 @@ function CurriculumSection() {
         </div>
 
         <p style={{ marginTop: 16, fontFamily: "var(--mono)", fontSize: ".72rem", color: "var(--muted-2)", textTransform: "uppercase", letterSpacing: ".08em" }}>
-          Indexed questions: {rolePrep.reduce((s, r) => s + r.qas.length, 0)}
+          Indexed questions: {totalQuestions}
         </p>
       </div>
     </section>
@@ -159,14 +160,15 @@ function Hero() {
           rubrics before a single generic chatbot gets consulted.
         </p>
         <p className="hero-by">
-          Maintained by <a href="#founder">Lamhot Siagian</a> · Senior SDET &amp; Test Architect.
+          Maintained by <a href="#founder">Lamhot Siagian</a> · AI Engineering · AI Evaluation · Test Architect · PhD Candidate.
           Run live on your next interview.
         </p>
         <div className="hero-actions">
-          <a className="btn btn-primary" href="/mock">Start free mock interview</a>
+          <a className="btn btn-primary" href="/role-prep">Start free mock interview</a>
+          <a className="btn btn-ghost" href={donationUrl} target="_blank" rel="noopener noreferrer">Donate</a>
           <a className="btn btn-ghost" href="#curriculum">Browse curriculum</a>
         </div>
-        <p className="hero-note">FREE.TO.START · 7.DAY.TRIAL ON PAID PLANS · NO FABRICATED ANSWERS</p>
+        <p className="hero-note">FREE.FOREVER · OPTIONAL.DONATION · NO FABRICATED ANSWERS</p>
       </div>
     </section>
   );
@@ -268,9 +270,9 @@ function HowItWorks() {
           ))}
         </div>
         <div style={{ marginTop: 24 }}>
-          <a className="btn btn-primary" href="/mock">Start your free QA interview</a>
+          <a className="btn btn-primary" href="/role-prep">Start your free QA interview</a>
           <span style={{ marginLeft: 12, fontFamily: "var(--mono)", fontSize: ".72rem", color: "var(--muted-2)", textTransform: "uppercase", letterSpacing: ".08em" }}>
-            FREE.TO.START · 7.DAY.TRIAL
+            FREE.FOREVER · DONATIONS.OPTIONAL
           </span>
         </div>
       </div>
@@ -359,24 +361,33 @@ function Founder() {
               architect."
             </blockquote>
             <p>
-              I've been a Senior SDET and Test Architect for 9+ years. I've sat
-              on both sides of the interview table. Nothing out there actually
-              prepared QA engineers for QA interviews — so I built it.
-              Structured mock interviews. Targeted rubric feedback. Reusable
-              answer frameworks. Career assets. And toolkits for real automation
-              work.
+              My background sits at the intersection of AI Engineering, AI
+              Evaluation, and Test Architecture. As a PhD Candidate, I care
+              deeply about how AI systems are measured, validated, and trusted in
+              real engineering environments. Software Test Architect connects
+              that research mindset with practical QA craft: structured mock
+              interviews, rubric-based feedback, reusable answer frameworks, and
+              lessons for real automation work.
+            </p>
+            <p>
+              The website is completely free. If it helps your interview prep,
+              you can support future lessons with an optional donation.
             </p>
             <div className="colophon-attr">
               <div className="colophon-avatar">LS</div>
               <div>
                 <h4>Lamhot Siagian</h4>
-                <p>FOUNDER · SENIOR SDET · TEST ARCHITECT</p>
+                <p>AI ENGINEERING · AI EVALUATION · TEST ARCHITECT · PHD CANDIDATE</p>
               </div>
             </div>
             <div className="clone-block">
-              <code>softwaretestarchitect.com/mock</code>
-              <button className="copy-btn" onClick={() => { navigator.clipboard?.writeText("https://softwaretestarchitect.com/mock"); }}>cp</button>
+              <code>buymeacoffee.com/lamhot</code>
+              <button className="copy-btn" onClick={() => { navigator.clipboard?.writeText(donationUrl); }}>cp</button>
             </div>
+            <p style={{ marginTop: 12 }}>
+              <a className="btn btn-small" href={donationUrl} target="_blank" rel="noopener noreferrer">Donate</a>
+              <a className="btn btn-small btn-ghost" href={linkedinUrl} target="_blank" rel="noopener noreferrer" style={{ marginLeft: 8 }}>LinkedIn</a>
+            </p>
           </div>
         </div>
       </div>
@@ -384,14 +395,14 @@ function Founder() {
   );
 }
 
-/* ─── Pricing ────────────────────────────────────────────────────────────── */
+/* ─── Support ────────────────────────────────────────────────────────────── */
 function Pricing() {
   return (
     <section className="section" id="pricing">
       <div className="shell">
-        <div className="section-label">PRICING / NO.FINE.PRINT</div>
-        <h2>Simple pricing, real trial.</h2>
-        <p className="section-desc">Start your 7-day free trial. No charge today.</p>
+        <div className="section-label">SUPPORT / OPTIONAL.DONATION</div>
+        <h2>Everything here is free.</h2>
+        <p className="section-desc">Use the lessons, mock practice, and role prep without paying. Donations are optional and help keep the project growing.</p>
         <div className="pricing-grid">
           {pricing.map((plan) => (
             <div className={`price-card ${plan.featured ? "featured" : ""}`} key={plan.tier}>
@@ -401,7 +412,7 @@ function Pricing() {
               <ul className="price-features">
                 {plan.features.map((f) => <li key={f}>{f}</li>)}
               </ul>
-              <a className="btn" href="/mock">{plan.cta}</a>
+              <a className="btn" href={plan.price === "Donate" ? donationUrl : "/role-prep"} target={plan.price === "Donate" ? "_blank" : undefined} rel={plan.price === "Donate" ? "noopener noreferrer" : undefined}>{plan.cta}</a>
             </div>
           ))}
         </div>
@@ -415,12 +426,11 @@ function Toolkits() {
   return (
     <section className="section">
       <div className="shell">
-        <div className="section-label">TOOLKITS / QA.CAREER</div>
-        <h2>Go beyond mock interviews with career toolkits.</h2>
+        <div className="section-label">RESOURCES / QA.CAREER</div>
+        <h2>Go beyond mock interviews with free career resources.</h2>
         <p className="section-desc">
           800+ interview Q&amp;A, Playwright framework projects, API testing
-          guides, and a manual-to-automation roadmap. From $19 with instant
-          download.
+          guides, and a manual-to-automation roadmap. No payment required.
         </p>
         <div className="feat-grid" style={{ gridTemplateColumns: "repeat(3,1fr)", marginTop: 24 }}>
           {products.slice(0, 3).map((p) => (
@@ -439,9 +449,10 @@ function Toolkits() {
           ))}
         </div>
         <p style={{ marginTop: 16 }}>
-          <a className="btn" href="/store">Browse the store</a>
+          <a className="btn" href="/store">Browse free resources</a>
+          <a className="btn btn-ghost" href={donationUrl} target="_blank" rel="noopener noreferrer" style={{ marginLeft: 8 }}>Donate</a>
           <span style={{ marginLeft: 12, fontFamily: "var(--mono)", fontSize: ".7rem", color: "var(--muted-2)", textTransform: "uppercase", letterSpacing: ".08em" }}>
-            LIFETIME.ACCESS · FREE.UPDATES.FOREVER
+            FREE.ACCESS · FREE.UPDATES.FOREVER
           </span>
         </p>
       </div>
@@ -460,6 +471,8 @@ function IndexNav() {
       label: "BY.TOPIC",
       items: [
         { label: "SDET Interview Prep", href: "/role-prep" },
+        { label: "QA Roadmap", href: "/roadmap" },
+        { label: "GitHub Catalog", href: "/catalog" },
         { label: "QA Automation Lessons", href: "/lesson" },
       ],
     },
@@ -513,7 +526,7 @@ function Blog() {
               <span className="blog-date">{post.date}</span>
               <div>
                 <h3>{post.title}</h3>
-                <p>{post.body}</p>
+                <p>{post.deck}</p>
               </div>
               <a className="btn btn-small" href="/blog">Read</a>
             </div>
@@ -558,8 +571,9 @@ function FinalCTA() {
           Join QA engineers who stopped guessing and started practising with a
           platform that actually knows the craft.
         </p>
-        <a className="btn btn-primary" href="/mock">Start your free QA interview</a>
-        <p className="cta-note">FREE.TO.START · 7.DAY.TRIAL ON PAID PLANS</p>
+        <a className="btn btn-primary" href="/role-prep">Start your free QA interview</a>
+        <a className="btn" href={donationUrl} target="_blank" rel="noopener noreferrer" style={{ marginLeft: 8 }}>Donate</a>
+        <p className="cta-note">FREE.FOREVER · DONATIONS.OPTIONAL</p>
       </div>
     </section>
   );
@@ -580,6 +594,8 @@ function Footer() {
           </div>
           <div>
             <h4>Interview Prep</h4>
+            <a href="/roadmap">Roadmap</a>
+            <a href="/catalog">Catalog</a>
             <a href="/lesson">Lesson</a>
             <a href="/role-prep">Role Q&amp;A</a>
           </div>
@@ -590,14 +606,18 @@ function Footer() {
           </div>
           <div>
             <h4>Explore</h4>
+            <a href="/roadmap">Roadmap</a>
+            <a href="/catalog">Catalog</a>
             <a href="/role-prep">Prep by Role</a>
             <a href="/lesson">Lessons</a>
           </div>
           <div>
-            <h4>Legal</h4>
-            <a href="#">Privacy Policy</a>
-            <a href="#">Terms of Service</a>
-            <a href="#">Contact</a>
+            <h4>Contact</h4>
+            <a href="https://www.linkedin.com/in/lamhotsiagian/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            <a href="mailto:lamhotsiagian2025@gmail.com">lamhotsiagian2025@gmail.com</a>
+            <a href="https://github.com/Test-Architect/" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a href={donationUrl} target="_blank" rel="noopener noreferrer">Donate</a>
+            <a href="/about">About &amp; Contribute</a>
           </div>
         </div>
         <div className="footer-bottom">

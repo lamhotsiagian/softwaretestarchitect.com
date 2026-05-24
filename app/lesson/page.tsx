@@ -6,9 +6,12 @@ import LessonBrowser, { type Lesson } from "./LessonBrowser";
 export const metadata = pageMetadata({
   title: "QA Automation Lessons",
   description:
-    "Browse chapter-based Selenium, Playwright, API testing, Appium, and XCUITest interview prep lessons with guided Q&A, framework design notes, and saved progress.",
+    "Browse chapter-based testing foundation, Selenium, Playwright, API testing, Appium, and XCUITest interview prep lessons with guided Q&A, framework design notes, and saved progress.",
   path: "/lesson",
   keywords: [
+    "ISTQB Foundation Level syllabus",
+    "software testing foundation",
+    "testing foundation lesson",
     "Selenium interview questions",
     "Playwright interview questions",
     "API testing interview questions",
@@ -24,6 +27,13 @@ export const metadata = pageMetadata({
 });
 
 const lessonFiles = [
+  {
+    slug: "testing-foundation-outline",
+    file: "testing-foundation-content-outline.md",
+    title: "Testing Foundation",
+    eyebrow: "ISTQB CTFL / 41 CHECKPOINTS",
+    description: "Foundation testing outline based on ISTQB CTFL v4.0.1: fundamentals, SDLC testing, static testing, test design, test management, and tools.",
+  },
   {
     slug: "selenium-interview-questions",
     file: "selenium-interview-questions-lesson.md",
@@ -58,6 +68,13 @@ const lessonFiles = [
     title: "XCUITest iOS Mobile Testing",
     eyebrow: "XCUITEST / 150 Q&A",
     description: "XCUITest, XCTest, Swift screen objects, accessibility identifiers, simulators, real devices, xcodebuild, fastlane, CI/CD, and iOS framework design.",
+  },
+  {
+    slug: "cicd-pipeline-testing",
+    file: "cicd-pipeline-testing-interview-questions.md",
+    title: "CI/CD Pipeline Testing",
+    eyebrow: "CI/CD / 150 Q&A",
+    description: "GitHub Actions, Jenkins, GitLab CI, Docker, test sharding, quality gates, flaky test management, observability, and senior CI/CD architecture design.",
   },
 ] as const;
 

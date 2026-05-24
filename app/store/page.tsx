@@ -1,13 +1,13 @@
 import { products } from "../data";
-import { absoluteUrl, jsonLd, pageMetadata } from "../seo";
+import { absoluteUrl, donationUrl, jsonLd, pageMetadata } from "../seo";
 
 export const metadata = pageMetadata({
-  title: "QA Interview Prep Store and Automation Toolkits",
+  title: "Free QA Interview Prep Resources",
   description:
-    "Download QA interview vaults, Playwright project packs, API testing guides, AI-driven testing handbooks, and automation career toolkits.",
+    "Browse free QA interview resources, Playwright project packs, API testing guides, AI-driven testing notes, and automation career toolkits.",
   path: "/store",
   keywords: [
-    "QA interview prep store",
+    "free QA interview prep resources",
     "Playwright project pack",
     "API testing guide",
     "QA automation toolkit",
@@ -18,7 +18,7 @@ export const metadata = pageMetadata({
 const storeSchema = {
   "@context": "https://schema.org",
   "@type": "ItemList",
-  name: "QA interview prep and automation toolkits",
+  name: "Free QA interview prep and automation resources",
   url: absoluteUrl("/store"),
   itemListElement: products.map((product, index) => ({
     "@type": "ListItem",
@@ -30,7 +30,7 @@ const storeSchema = {
       url: absoluteUrl("/store"),
       offers: {
         "@type": "Offer",
-        price: product.price.replace("$", ""),
+        price: "0",
         priceCurrency: "USD",
         availability: "https://schema.org/InStock",
       },
@@ -45,9 +45,9 @@ export default function StorePage() {
       <section className="section">
         <div className="shell">
           <div className="section-head">
-            <span className="eyebrow">STORE / TOOLKITS & GUIDES</span>
-            <h2>QA interview prep and automation toolkits.</h2>
-            <p>Instant-access resources for SDETs, automation engineers, API testers, career changers, and QA leaders.</p>
+            <span className="eyebrow">FREE RESOURCES / TOOLKITS & GUIDES</span>
+            <h2>QA interview prep and automation resources.</h2>
+            <p>Free resources for SDETs, automation engineers, API testers, career changers, and QA leaders. Donations are optional.</p>
           </div>
           <div className="grid-3">
             {products.map((product) => (
@@ -57,10 +57,13 @@ export default function StorePage() {
                 <h3>{product.title}</h3>
                 <p>{product.subtitle}</p>
                 <ul>{product.bullets.map((bullet) => <li key={bullet}>{bullet}</li>)}</ul>
-                <a className="btn btn-primary" href="#">Get instant access</a>
+                <a className="btn btn-primary" href="/lesson">Start learning free</a>
               </article>
             ))}
           </div>
+          <p style={{ marginTop: 24 }}>
+            <a className="btn" href={donationUrl} target="_blank" rel="noopener noreferrer">Support with a donation</a>
+          </p>
         </div>
       </section>
     </main>
