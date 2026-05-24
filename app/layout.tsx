@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
-import { absoluteUrl, donationUrl, jsonLd, linkedinUrl, primaryNav, siteDescription, siteName, siteUrl } from "./seo";
+import GitHubNavLink from "./GitHubNavLink";
+import { absoluteUrl, donationUrl, githubRepoUrl, jsonLd, linkedinUrl, primaryNav, siteDescription, siteName, siteUrl } from "./seo";
 
 export const metadata: Metadata = {
   title: {
@@ -59,7 +60,7 @@ const organizationSchema = {
   "@type": "Organization",
   name: siteName,
   url: siteUrl,
-  sameAs: ["https://github.com/Test-Architect/", linkedinUrl],
+  sameAs: [githubRepoUrl, linkedinUrl],
   founder: {
     "@type": "Person",
     name: "Lamhot Siagian",
@@ -101,15 +102,15 @@ function Header() {
         </a>
 
         <nav className="nav-links" aria-label="Main navigation">
-          <a href="/#curriculum">Curriculum</a>
+          <a href="/lesson">Lesson</a>
           <a href="/roadmap">Roadmap</a>
           <a href="/catalog">Catalog</a>
-          <a href="/lesson">Lesson</a>
+          <a href="/#curriculum">Curriculum</a>
           <a href="/role-prep">Role Q&amp;A</a>
           <a href="/glossary">Glossary</a>
           <a href="/about">About</a>
           <a href={linkedinUrl} aria-label="LinkedIn" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-          <a href="https://github.com/Test-Architect/" aria-label="GitHub" target="_blank" rel="noopener noreferrer">[GitHub]</a>
+          <GitHubNavLink />
         </nav>
 
         <div className="nav-actions">

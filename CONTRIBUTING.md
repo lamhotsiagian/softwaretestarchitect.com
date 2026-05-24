@@ -9,8 +9,8 @@ Thank you for helping make this resource better for the QA/SDET community. Contr
 ### 1. Fork and clone
 
 ```bash
-git clone https://github.com/Test-Architect/softwaretestarchitect-app.git
-cd softwaretestarchitect-app
+git clone https://github.com/lamhotsiagian/softwaretestarchitect.com.git
+cd softwaretestarchitect.com
 npm install
 npm run dev
 ```

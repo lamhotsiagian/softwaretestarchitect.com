@@ -33,8 +33,8 @@ Mock interview practice, role-based Q&A banks, deep-dive automation lessons, a Q
 ## Run locally
 
 ```bash
-git clone https://github.com/Test-Architect/softwaretestarchitect-app.git
-cd softwaretestarchitect-app
+git clone https://github.com/lamhotsiagian/softwaretestarchitect.com.git
+cd softwaretestarchitect.com
 npm install
 npm run dev
 ```
@@ -92,7 +92,7 @@ Good first contributions: adding glossary terms in `app/data.ts`, improving Q&A 
 
 - LinkedIn: [linkedin.com/in/lamhotsiagian](https://www.linkedin.com/in/lamhotsiagian/)
 - Email: [lamhotsiagian2025@gmail.com](mailto:lamhotsiagian2025@gmail.com)
-- GitHub org: [github.com/Test-Architect](https://github.com/Test-Architect/)
+- GitHub repo: [github.com/lamhotsiagian/softwaretestarchitect.com](https://github.com/lamhotsiagian/softwaretestarchitect.com)
 - Support: [buymeacoffee.com/lamhot](https://buymeacoffee.com/lamhot)
 
 ---

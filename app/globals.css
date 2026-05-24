@@ -93,6 +93,35 @@ button, input, textarea, select { font: inherit; }
   font-size: .875rem;
 }
 .nav-links a:hover { color: var(--text); }
+.github-nav-link {
+  min-height: 36px;
+  padding: 0 18px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  border: 2px solid #d4cec3;
+  background: #faf8f1;
+  color: #1f1f1d;
+  font-family: var(--mono);
+  font-size: 1.28rem;
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: .04em;
+  white-space: nowrap;
+}
+.github-nav-link:hover {
+  border-color: #bfb7aa;
+  background: #f4f0e7;
+  color: #111110;
+}
+.github-nav-icon {
+  width: 22px;
+  height: 22px;
+  display: block;
+  flex: 0 0 auto;
+  fill: currentColor;
+}
 .nav-actions { margin-left: auto; display: flex; align-items: center; gap: 8px; }
 
 /* ─── Buttons ────────────────────────────────────────────────────────────── */

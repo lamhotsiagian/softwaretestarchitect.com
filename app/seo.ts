@@ -6,6 +6,7 @@ export const siteDescription =
   "Free QA and SDET interview prep with role-based question banks, automation lessons, mock practice, and test architecture career resources.";
 export const donationUrl = "https://buymeacoffee.com/lamhot";
 export const linkedinUrl = "https://www.linkedin.com/company/software-test-architect/";
+export const githubRepoUrl = "https://github.com/lamhotsiagian/softwaretestarchitect.com";
 
 export const primaryNav = [
   { name: "Roadmap", path: "/roadmap" },
