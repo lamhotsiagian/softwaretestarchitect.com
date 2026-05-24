@@ -88,7 +88,7 @@ Good first contributions: adding glossary terms in `app/data.ts`, improving Q&A 
 
 ## Contact
 
-**Lamhot Siagian** — Senior SDET & Test Architect
+**Lamhot Siagian** — Founder of Software Test Architect
 
 - LinkedIn: [linkedin.com/in/lamhotsiagian](https://www.linkedin.com/in/lamhotsiagian/)
 - Email: [lamhotsiagian2025@gmail.com](mailto:lamhotsiagian2025@gmail.com)
