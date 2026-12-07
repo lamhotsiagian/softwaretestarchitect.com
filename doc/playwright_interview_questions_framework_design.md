@@ -583,6 +583,17 @@ Isolation prevents one test from polluting another with cookies, storage, server
 
 A senior candidate distinguishes browser isolation from backend data isolation. Browser contexts solve client-side state, but test data also needs cleanup, unique identifiers, API setup, database reset, or environment-level data management.
 
+**Interview exercise:** Start with a toy application whose server counter for a workspace is 0 and whose browser-local marker is empty. In context A, set a localStorage marker and increment the server counter. Open the same workspace in a fresh context B. What should you observe?
+
+| Observation | localStorage marker | Server counter |
+|---|---|---|
+| A before action | empty | 0 |
+| A after action | marked | 1 |
+| B, same workspace | empty | 1 |
+| B, different workspace | empty | 0 |
+
+This distinguishes a clean client context from a clean application dataset. Give each test its own application records or namespace as well as its own context; a different browser alone does not resolve the shared-state problem. The same limitation applies when workers use independent persistent browser profiles (see [the browser-fork isolation caveat](https://cloudbrowser.tv/blog/parallel-browsers#isolation-boundaries), a Cloudbrowser engineering note).
+
 #### Q057. What is storage state in Playwright?
 
 Storage state is a saved representation of browser authentication state, typically cookies and local storage. Tests can load it to start already authenticated.
